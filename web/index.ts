@@ -98,7 +98,7 @@ export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4, 5].flatMap((n): Inser
   const at = n === 1 ? '' : `.${n}`;
   return [
     { id: `M466${at}`, label: 'Comp / Limiter', groups: [], panel: M466_PANEL },
-    { id: `M467${at}`, label: 'Noise Gate', groups: [], panel: M467_PANEL },
+    { id: `M467${at}`, label: 'Noise Gate', groups: [], panel: M467_PANEL, keyed: true },
   ];
 });
 
