@@ -8,7 +8,7 @@
  *   M467   Noise Gate (1976): THLD, ATTEN, RLS, COMP TIE, the GATE lamp and the edgewise VU
  */
 
-import { InsertRack, type InsertFace, type Panel } from '../../src/modules/insert-rack';
+import { InsertRack, type InsertFace, type Panel, type PanelItem } from '../../src/modules/insert-rack';
 
 /**
  * The panels as their repos draw them: every hole where MECHANICAL/<Mxxx>.model.json puts it (mm, x across from
@@ -64,9 +64,17 @@ const M466_PANEL: Panel = {
   ],
 };
 
+/** Every part of a panel moved across by `dx` mm. */
+const across = (items: PanelItem[], dx: number): PanelItem[] => items.map((i) => {
+  const at = (p: [number, number]): [number, number] => [+(p[0] + dx).toFixed(2), p[1]];
+  return i.kind === 'wire' ? { ...i, from: at(i.from), to: at(i.to) } : { ...i, at: at(i.at) };
+});
+
+/** The M467, its parts centred on the module (user, 2026-12-04: "center center that up"): they span 3 … 46 mm of
+ *  the 55.5 mm panel, so all move 3 mm across. */
 const M467_PANEL: Panel = {
   w: 55.49, top: 196, bottom: 20,
-  items: [
+  items: across([
     // the edgewise VU on the output, the COMP TIE keys (2 / 1 / OFF) beside it
     { kind: 'vu', at: [14.2, 152], w: 22, h: 80, meter: 'vu' }, // larger than the panel's, to fill its space (user, 2026-12-03)
     { kind: 'text', at: [32.7, 174.6], s: 'COMP TIE', size: 2.3 },
@@ -90,7 +98,7 @@ const M467_PANEL: Panel = {
     { kind: 'push', key: 'gate', label: 'NG (in / out)', at: [13.14, 26.9], d: 8.8, colour: 'red' },
     { kind: 'wire', from: [13.14, 26.9], to: [32.74, 26.44] },
     { kind: 'led', label: 'NG in', at: [32.74, 26.44], colour: 'red', when: ['gate'] },
-  ],
+  ], 3),
 };
 
 /** Five pairs, a rack of ten (user, 2026-12-03), each a comp / limiter then its noise gate: M466 M467, M466.2 M467.2 … */
