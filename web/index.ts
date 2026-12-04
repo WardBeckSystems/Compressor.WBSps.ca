@@ -83,8 +83,9 @@ const M467_PANEL: Panel = {
     { kind: 'text', at: [33, 87.6], s: 'ATTEN' },
     { kind: 'knob', key: 'thld_db', label: 'THLD', at: [11.28, 70.61], d: 12, min: -50, max: 0, step: 0.5, unit: 'dB', scale: [[-50, '-50'], [0, '0']] },
     { kind: 'text', at: [11.3, 59.4], s: 'THLD' },
-    { kind: 'knob', key: 'rls_s', label: 'RLS', at: [32.97, 42.77], d: 12, min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
-    { kind: 'text', at: [33, 31.2], s: 'RLS' },
+    // RLS a little higher than the drawing's hole, off the NG key's line (user, 2026-12-04: "the Release can move up a bit")
+    { kind: 'knob', key: 'rls_s', label: 'RLS', at: [32.97, 52], d: 12, min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
+    { kind: 'text', at: [33, 40.4], s: 'RLS' },
     // the red NG key, its lamp lit while it is in
     { kind: 'push', key: 'gate', label: 'NG (in / out)', at: [13.14, 26.9], d: 8.8, colour: 'red' },
     { kind: 'wire', from: [13.14, 26.9], to: [32.74, 26.44] },
