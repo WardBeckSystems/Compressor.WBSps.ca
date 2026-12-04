@@ -68,7 +68,7 @@ const M467_PANEL: Panel = {
   w: 55.49, top: 196, bottom: 20,
   items: [
     // the edgewise VU on the output, the COMP TIE keys (2 / 1 / OFF) beside it
-    { kind: 'vu', at: [14.6, 155.5], w: 19, h: 64, meter: 'vu' },
+    { kind: 'vu', at: [14.2, 152], w: 22, h: 80, meter: 'vu' }, // larger than the panel's, to fill its space (user, 2026-12-03)
     { kind: 'text', at: [32.7, 174.6], s: 'COMP TIE', size: 2.3 },
     { kind: 'push', key: 'comp_tie', label: 'COMP TIE 2', at: [32.66, 165.47], d: 8.6, colour: 'white', value: 2 },
     { kind: 'text', at: [43.5, 165.47], s: '2' },
@@ -92,8 +92,8 @@ const M467_PANEL: Panel = {
   ],
 };
 
-/** Four pairs, each a comp / limiter then its noise gate (user, 2026-12-03): M466 M467, M466.2 M467.2 … */
-export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4].flatMap((n): InsertFace[] => {
+/** Five pairs, a rack of ten (user, 2026-12-03), each a comp / limiter then its noise gate: M466 M467, M466.2 M467.2 … */
+export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4, 5].flatMap((n): InsertFace[] => {
   const at = n === 1 ? '' : `.${n}`;
   return [
     { id: `M466${at}`, label: 'Comp / Limiter', groups: [], panel: M466_PANEL },
