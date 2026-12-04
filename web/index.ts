@@ -92,10 +92,14 @@ const M467_PANEL: Panel = {
   ],
 };
 
-export const COMPRESSOR_FACES: InsertFace[] = [
-  { id: 'M466', label: 'Comp / Limiter', groups: [], panel: M466_PANEL },
-  { id: 'M467', label: 'Noise Gate', groups: [], panel: M467_PANEL },
-];
+/** Four pairs, each a comp / limiter then its noise gate (user, 2026-12-03): M466 M467, M466.2 M467.2 … */
+export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4].flatMap((n): InsertFace[] => {
+  const at = n === 1 ? '' : `.${n}`;
+  return [
+    { id: `M466${at}`, label: 'Comp / Limiter', groups: [], panel: M466_PANEL },
+    { id: `M467${at}`, label: 'Noise Gate', groups: [], panel: M467_PANEL },
+  ];
+});
 
 export class CompressorView {
   constructor(private el: HTMLElement) {}
