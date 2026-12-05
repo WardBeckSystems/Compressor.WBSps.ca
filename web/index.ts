@@ -15,9 +15,17 @@ import { InsertRack, type InsertFace, type Panel, type PanelItem } from '../../s
  * the left edge, y up from the bottom), legends and caps from the front-panel drawing and the photos (PHOTOS/).
  * The M466 trace misses the LIM and COMP keys; they sit under their lamps as on the R002 drawing.
  */
+/** Every part of a panel moved across by `dx` mm. */
+const across = (items: PanelItem[], dx: number): PanelItem[] => items.map((i) => {
+  const at = (p: [number, number]): [number, number] => [+(p[0] + dx).toFixed(2), p[1]];
+  return i.kind === 'wire' ? { ...i, from: at(i.from), to: at(i.to) } : { ...i, at: at(i.at) };
+});
+
+// the M466, its two columns moved 5 mm across onto the M467's (16 and 39 mm), either side of the module's centre line
+// (user, 2026-12-04: "the m466 needs to have the centerline moved rightwards")
 const M466_PANEL: Panel = {
   w: 57, top: 199, bottom: 20,
-  items: [
+  items: across([
     // LIMIT 12 / 6 lamps
     { kind: 'led', label: 'LIMIT 12 dB', at: [10.94, 192.58], colour: 'amber', meter: 'led12' },
     { kind: 'text', at: [4.2, 192.58], s: '12' },
@@ -61,14 +69,8 @@ const M466_PANEL: Panel = {
     { kind: 'text', at: [34, 41.6], s: 'RLS' },
     { kind: 'push', key: 'insert', label: 'INS (in / out)', at: [11.33, 28.41], d: 10, colour: 'white' },
     { kind: 'text', at: [3, 28.41], s: 'INS', size: 2.3, down: true },
-  ],
+  ], 5),
 };
-
-/** Every part of a panel moved across by `dx` mm. */
-const across = (items: PanelItem[], dx: number): PanelItem[] => items.map((i) => {
-  const at = (p: [number, number]): [number, number] => [+(p[0] + dx).toFixed(2), p[1]];
-  return i.kind === 'wire' ? { ...i, from: at(i.from), to: at(i.to) } : { ...i, at: at(i.at) };
-});
 
 /** The M467, its parts centred on the module (user, 2026-12-04: "center center that up"): they span 3 … 46 mm of
  *  the 55.5 mm panel, so all move 3 mm across. */
