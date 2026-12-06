@@ -14,10 +14,11 @@ import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
 import { M466 } from './M466';
 import { M467 } from './M467';
 
-/** Five pairs, a rack of ten (user, 2026-12-03), each a comp / limiter then its noise gate: M466 M467, M466.2 M467.2 … */
-export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4, 5].flatMap((n): InsertFace[] => {
+/** Two racks of four pairs, eight modules a rack (user, 2026-12-06: "the compressors needs 2 racks of 4 so 8 modules
+ * each rack"), each pair a comp / limiter then its noise gate: M466 M467, M466.2 M467.2 … M466.8 M467.8 */
+export const COMPRESSOR_FACES: InsertFace[] = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n): InsertFace[] => {
   const at = n === 1 ? '' : `.${n}`;
-  return [M466, M467].map((f) => ({ ...f, id: `${f.id}${at}` }));
+  return [M466, M467].map((f, i) => ({ ...f, id: `${f.id}${at}`, rackBreak: n === 5 && i === 0 }));
 });
 
 export class CompressorView {
