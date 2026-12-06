@@ -26,7 +26,7 @@ PREAMP (GAIN, DRIVE, OUTPUT), the in → out transfer at 1 kHz measured from the
 Ward-Beck-Plugin-Core `web-dsp`), SETTINGS (every control, its exact value on a red dot-matrix screen), OUT VU. Hold
 it again, CLOSE or Escape: back to the rack.
 
-`web/index.ts` describes the faces (`InsertFace`); the XTM's `src/modules/insert-rack.ts` draws and drives them,
+One file per module describes its face (`InsertFace`): `web/M466.ts`, `web/M467.ts`; the panel parts they share in `web/kit.ts`, the five pairs in `web/index.ts`; the XTM's `src/modules/insert-rack.ts` draws and drives them,
 `src/modules/deep-panel.ts` the deep settings.
 
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
