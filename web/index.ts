@@ -6,6 +6,8 @@
  *
  *   M466   Compressor - Limiter (1976): compressor, 50:1 limiter and de-esser; LIMIT 12 / 6, LIM and COMP lamps
  *   M406B  Compressor/Limiter (1969): THRESHOLD, 2 … 10:1 and limit, RECOVERY, DE-ESS, the INSERT lamp
+ *   M466M  Meter (beside its M466): a tall VU and the BUS keys OUT / IN / GR
+ *   M406M  Meter, invented (beside its M406B): a tall VU reading as the M406B's VU / GR key, the COMP lamp
  *   M467   Noise Gate (1976): THLD, ATTEN, RLS, COMP TIE, the GATE lamp and the edgewise VU
  *
  * One file per module (M466.ts, M467.ts, M406B.ts), the panel parts they share in kit.ts.
@@ -15,17 +17,20 @@ import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
 import { M466 } from './M466';
 import { M467 } from './M467';
 import { M406B } from './M406B';
+import { m466m } from './M466M';
+import { m406m } from './M406M';
 
 /** Two racks of four pairs, eight modules a rack (user, 2026-12-06: "the compressors needs 2 racks of 4 so 8 modules
  * each rack"), each pair a comp / limiter then its noise gate: M466 M467, M466.2 M467.2 … M466.8 M467.8 */
-const pairs = (from: number): InsertFace[] => [0, 1, 2, 3].flatMap((k): InsertFace[] => {
-  const n = from + k, at = n === 1 ? '' : `.${n}`;
-  return [M466, M467].map((f, i) => ({ ...f, id: `${f.id}${at}`, rackBreak: n === 5 && i === 0 }));
-});
-/** and two M406B compressor / de-essers end each rack, ten wide (user, 2026-12-06: "an M406B compressors and
- * de-essers brought in") */
-const m406b = (n: number): InsertFace => ({ ...M406B, id: n === 1 ? M406B.id : `${M406B.id}.${n}` });
-export const COMPRESSOR_FACES: InsertFace[] = [...pairs(1), m406b(1), m406b(2), ...pairs(5), m406b(3), m406b(4)];
+const at = (id: string, n: number) => (n === 1 ? id : `${id}.${n}`);
+/** Two racks of ten (user, 2026-12-06). Rack 1: four M466, each with its M466M meter beside it ("an M467 stripped of
+ * all the gate stuff … duplicated as the M466 Meter and bus selector"); rack 2: four M466 with their M467 gates. Each
+ * rack ends with an M406B compressor / de-esser and its M406M meter beside it ("a M406M meter that goes right beside
+ * the M406B"). */
+const rack1 = [1, 2, 3, 4].flatMap((n): InsertFace[] => [{ ...M466, id: at('M466', n) }, m466m(at('M466', n))]);
+const rack2 = [5, 6, 7, 8].flatMap((n): InsertFace[] => [{ ...M466, id: at('M466', n), rackBreak: n === 5 }, { ...M467, id: at('M467', n) }]);
+const m406 = (n: number): InsertFace[] => [{ ...M406B, id: at('M406B', n) }, m406m(at('M406B', n))];
+export const COMPRESSOR_FACES: InsertFace[] = [...rack1, ...m406(1), ...rack2, ...m406(2)];
 
 export class CompressorView {
   constructor(private el: HTMLElement) {}
