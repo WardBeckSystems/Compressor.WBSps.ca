@@ -2,7 +2,7 @@
 /**
  * The COMPRESSOR rack's M466M Meter (the M466's meter module, 1976|9): the M467's face stripped of the gate (user,
  * 2026-12-06: "an M467 be stripped of all the gate stuff and be duplicated as the M466 Meter and bus selector"), its
- * edgewise VU made tall, and the three interlocked keys (the M467's COMP TIE) the bus the meter reads: OUT (0 VU =
+ * edgewise VU as the M467's, and the three interlocked keys (the M467's COMP TIE) the bus the meter reads: OUT (0 VU =
  * −20 dBFS), IN, or GR (the compressor's and the limiter's gain reduction together, 0 = none, down as it works).
  * No DSP of its own: it stands beside its M466 and reads it (InsertFace.follows); the keys are kept in this browser.
  */
@@ -14,15 +14,16 @@ const loudest = (dbs: number[] | undefined) => (dbs?.length ? Math.max(...dbs) :
 const M466M_PANEL: Panel = {
   w: 55.49, top: 196, bottom: 20,
   items: [
-    { kind: 'vu', at: [19, 112], w: 26, h: 150, meter: 'vu' },
-    { kind: 'text', at: [43, 150], s: 'BUS', size: 2.6 },
-    { kind: 'push', key: 'bus', label: 'BUS: the output', at: [43, 138], d: 8.6, colour: 'white', value: 2 },
-    { kind: 'text', at: [43, 130.4], s: 'OUT', size: 2.2 },
-    { kind: 'push', key: 'bus', label: 'BUS: the input', at: [43, 119], d: 8.6, colour: 'white', value: 1 },
-    { kind: 'text', at: [43, 111.4], s: 'IN', size: 2.2 },
-    { kind: 'push', key: 'bus', label: 'BUS: gain reduction', at: [43, 100], d: 8.6, colour: 'white', value: 0 },
-    { kind: 'text', at: [43, 92.4], s: 'GR', size: 2.2 },
-    { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [43, 76], colour: 'red', meter: 'gr' },
+    // the M467's VU and keys where the M467 has them (user, 2026-12-06: "should not have been scaled so big")
+    { kind: 'vu', at: [17.2, 152], w: 22, h: 80, meter: 'vu' },
+    { kind: 'text', at: [35.7, 174.6], s: 'BUS', size: 2.3 },
+    { kind: 'push', key: 'bus', label: 'BUS: the output', at: [35.7, 165.47], d: 8.6, colour: 'white', value: 2 },
+    { kind: 'text', at: [46.5, 165.47], s: 'OUT', size: 2.2 },
+    { kind: 'push', key: 'bus', label: 'BUS: the input', at: [35.7, 153.42], d: 8.6, colour: 'white', value: 1 },
+    { kind: 'text', at: [46.5, 153.42], s: 'IN', size: 2.2 },
+    { kind: 'push', key: 'bus', label: 'BUS: gain reduction', at: [35.7, 142.07], d: 8.6, colour: 'white', value: 0 },
+    { kind: 'text', at: [46.5, 142.07], s: 'GR', size: 2.2 },
+    { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [17.2, 100], colour: 'red', meter: 'gr' },
   ],
 };
 
