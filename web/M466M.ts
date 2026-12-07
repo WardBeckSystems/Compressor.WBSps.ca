@@ -2,8 +2,9 @@
 /**
  * The COMPRESSOR rack's M466M Meter (the M466's meter module, 1976|9): the M467's face stripped of the gate (user,
  * 2026-12-06: "an M467 be stripped of all the gate stuff and be duplicated as the M466 Meter and bus selector"), its
- * edgewise VU as the M467's, and the three interlocked keys (the M467's COMP TIE) the bus the meter reads: OUT (0 VU =
- * −20 dBFS), IN, or GR (the compressor's and the limiter's gain reduction together, 0 = none, down as it works).
+ * edgewise VU as the M467's, and six interlocked keys the bus the meter reads: OUT (0 VU = −20 dBFS), IN, GR (the
+ * compressor's and the limiter's gain reduction together, 0 = none, down as it works), VU (as the M466's GR / VU key
+ * says), GATE (the gate in: the input after GAIN and SENS) and KEY (the key in).
  * No DSP of its own: it stands beside its M466 and reads it (InsertFace.follows); the keys are kept in this browser.
  */
 
@@ -11,18 +12,27 @@ import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 
 const loudest = (dbs: number[] | undefined) => (dbs?.length ? Math.max(...dbs) : -120);
 
+/** the six BUS keys (user, 2026-12-06: "the GR input and output and VU and Gate in and key in as switched inputs"),
+ *  top to bottom: [value, legend, what it reads] */
+const BUS: [number, string, string][] = [
+  [2, 'OUT', 'the output (0 VU = −20 dBFS)'],
+  [1, 'IN', 'the input'],
+  [0, 'GR', 'gain reduction (compressor + limiter)'],
+  [3, 'VU', "as the M466's own GR / VU key says"],
+  [4, 'GATE', 'the gate in: what the dynamics hear, after GAIN and SENS'],
+  [5, 'KEY', 'the key in: the KEY flow (rests when the module has none)'],
+];
+
 const M466M_PANEL: Panel = {
   w: 55.49, top: 196, bottom: 20,
   items: [
-    // the M467's VU and keys where the M467 has them (user, 2026-12-06: "should not have been scaled so big")
+    // the M467's VU where the M467 has it (user, 2026-12-06: "should not have been scaled so big"), six keys beside it
     { kind: 'vu', at: [17.2, 152], w: 22, h: 80, meter: 'vu' },
-    { kind: 'text', at: [35.7, 174.6], s: 'BUS', size: 2.3 },
-    { kind: 'push', key: 'bus', label: 'BUS: the output', at: [35.7, 165.47], d: 8.6, colour: 'white', value: 2 },
-    { kind: 'text', at: [46.5, 165.47], s: 'OUT', size: 2.2 },
-    { kind: 'push', key: 'bus', label: 'BUS: the input', at: [35.7, 153.42], d: 8.6, colour: 'white', value: 1 },
-    { kind: 'text', at: [46.5, 153.42], s: 'IN', size: 2.2 },
-    { kind: 'push', key: 'bus', label: 'BUS: gain reduction', at: [35.7, 142.07], d: 8.6, colour: 'white', value: 0 },
-    { kind: 'text', at: [46.5, 142.07], s: 'GR', size: 2.2 },
+    { kind: 'text', at: [35.7, 186], s: 'BUS', size: 2.3 },
+    ...BUS.flatMap(([value, s, what], i): Panel['items'] => [
+      { kind: 'push', key: 'bus', label: `BUS: ${what}`, at: [35.7, 179 - i * 10.4], d: 7.4, colour: 'white', value },
+      { kind: 'text', at: [46.6, 179 - i * 10.4], s, size: 2 },
+    ]),
     { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [17.2, 100], colour: 'red', meter: 'gr' },
   ],
 };
@@ -31,8 +41,17 @@ const M466M_PANEL: Panel = {
 export const m466m = (of: string): InsertFace => ({
   id: of.replace('M466', 'M466M'), label: 'Meter', groups: [], panel: M466M_PANEL, follows: of, local: { bus: 0 },
   meters: (live, local) => {
+    const s = live?.settings ?? {};
     const gr = ((live?.meters.comp_gr_db as number) || 0) + ((live?.meters.lim_gr_db as number) || 0);
-    const vu = local.bus === 2 ? loudest(live?.out_dbfs) + 20 : local.bus === 1 ? loudest(live?.in_dbfs) + 20 : -gr;
+    const out = loudest(live?.out_dbfs) + 20, inp = loudest(live?.in_dbfs) + 20;
+    const vu = [
+      () => -gr,                                                                        // GR
+      () => inp,                                                                        // IN
+      () => out,                                                                        // OUT
+      () => (s.meter_vu ? out : -gr),                                                   // VU: the M466's key
+      () => inp + ((s.pre_gain_db as number) || 0) + ((s.sens_db as number) || 0),     // GATE IN
+      () => loudest(live?.key_dbfs) + 20,                                               // KEY IN
+    ][Number(local.bus) || 0]?.() ?? -30;
     return { vu, gr: gr >= 1 };
   },
 });
