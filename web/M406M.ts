@@ -1,18 +1,23 @@
 /*! Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio */
 /**
  * The COMPRESSOR rack's M406M Meter, invented (user, 2026-12-06: "invent a M406M meter that goes right beside the
- * M406B"): the external GR / VU meter the M406B's manual asks for, on a panel of its own: the M467's edgewise VU, centred, that
+ * M406B"): the external GR / VU meter the M406B's manual asks for, on a panel of its own: a small square VU (square-vu.ts) that
  * reads as the M406B's VU / GR key says (VU: the output, 0 VU = −20 dBFS; GR: 0 = none, down as it compresses), and
  * a COMP lamp while it takes 1 dB or more. No DSP of its own: it reads the M406B it stands beside (InsertFace.follows).
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 
+/** the square VU's width on the panel: 1.25 / 1.6 of the module, the panel 0.897 of the module */
+const SQ = (55.49 * 1.25) / (1.6 * 0.897);
+
 const M406M_PANEL: Panel = {
   // the M467's panel, so its VU draws the M467's size, not scaled up (user, 2026-12-06: "but not scaled")
   w: 55.49, top: 196, bottom: 20,
   items: [
-    { kind: 'vu', at: [27.75, 152], w: 22, h: 80, meter: 'vu' }, // the M467's VU size, centred (user, 2026-12-06: "should not have been scaled so big")
+    // the small square VU, 1.25" of the module's 1.6" (user, 2026-12-07: "a different VU meter … Small square", "it should
+    // be 1.25" wide if the module is 1.6"): of the module, whose panel is 0.897 of it (inside its trims): 48.3 of 55.49
+    { kind: 'vu', at: [27.75, 160], w: SQ, h: SQ, meter: 'vu', square: true },
     { kind: 'led', label: 'COMP (1 dB or more)', at: [27.75, 40], colour: 'red', meter: 'comp' },
     { kind: 'text', at: [27.75, 33], s: 'COMP', size: 2.2 },
   ],
