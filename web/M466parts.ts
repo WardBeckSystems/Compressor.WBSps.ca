@@ -26,16 +26,20 @@ const foot = (name: string, lamp: string): PanelItem[] => [
   { kind: 'push', key: 'insert', label: `${name} (in / out)`, at: [L, FOOT], d: 8.8, colour: 'red' },
   { kind: 'led', label: name, at: [R, FOOT], colour: 'red', meter: lamp, when: ['insert'] },
 ];
-const knob = (k: PanelItem, label: string): PanelItem[] => [k, { kind: 'text', at: [(k as { at: [number, number] }).at[0], (k as { at: [number, number] }).at[1] - 11], s: label, size: 2.3 }];
+const knob = (k: PanelItem, label: string): PanelItem[] => { const a = (k as { at: [number, number] }).at, d = (k as { d?: number }).d ?? 11; return [k, { kind: 'text', at: [a[0], +(a[1] - d - (d > 11 ? -2.4 : 0)).toFixed(2)], s: label, size: 2.3 }]; };
 const makeup = (at: [number, number]): PanelItem[] =>
   knob({ kind: 'knob', key: 'makeup_db', label: 'MAKEUP', at, d: 11, min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [10, '10'], [20, '+20']] }, 'MAKEUP');
 const sens = (at: [number, number]): PanelItem[] =>
-  knob({ kind: 'knob', key: 'sens_db', label: 'SENS', at, d: 11, cap: 'white', min: -8, max: 10, step: 0.5, unit: 'dB', scale: [[-8, '-8'], [0, '0'], [10, '+10']] }, 'SENS');
+  knob({ kind: 'knob', key: 'sens_db', label: 'SENS', at, d: 11, cap: 'white', min: -8, max: 10, step: 0.5, unit: 'dB', scale: [[-8, '-8'], [-4, '-4'], [0, '0'], [4, '+4'], [10, '+10']] }, 'SENS');
 
 /** what every one has to the right of its VU, in the same places: SENS on top, its own key or lamps, MAKEUP */
-const SENS_AT: [number, number] = [R, 182], MAKEUP_AT: [number, number] = [R, 126];
-/** the knobs below the VU: two rows of two, side by side */
-const ROW1 = 92, ROW2 = 58;
+/** every knob 1:1 where the M466 has it (user, 2026-12-09: "the position of the knobs on these M466 to be just 1:1 to
+ *  where they are on the M466", "the SENS needs to be 1:1 from the 466"): the M466's places (M466.ts) moved across as
+ *  it is (+5 mm); the LIM's two lower, where the COMP's are, as the VU stands where they were ("but lower in the case
+ *  of the LIM"). MAKEUP (not on the M466) between SENS and the knobs, in the same place on all three. */
+const X = 5, at = (x: number, y: number): [number, number] => [+(x + X).toFixed(2), y];
+const SENS_AT = at(33.53, 181.17), MAKEUP_AT: [number, number] = [R, 140];
+const THLD_AT = at(11.64, 73.35), SLOPE_AT = at(33.77, 85.85), RLS_AT = at(34, 51.93), DSNG_AT = at(33.77, 115.04);
 
 /** M466L: the limiter, its VU on the output, LIMIT 12 / 6 lamps */
 const M466L_PANEL: Panel = {
@@ -43,14 +47,14 @@ const M466L_PANEL: Panel = {
   items: [
     vu,
     ...sens(SENS_AT),
-    { kind: 'led', label: 'LIMIT 12 dB', at: [R - 4, 157], colour: 'amber', meter: 'led12' },
-    { kind: 'text', at: [R + 4, 157], s: '12' },
-    { kind: 'led', label: 'LIMIT 6 dB', at: [R - 4, 149], colour: 'green', meter: 'led6' },
-    { kind: 'text', at: [R + 4, 149], s: '6' },
-    { kind: 'text', at: [R, 142.5], s: 'LIMIT', size: 2.3 },
+    { kind: 'led', label: 'LIMIT 12 dB', at: [R - 4, 164], colour: 'amber', meter: 'led12' },
+    { kind: 'text', at: [R + 4, 164], s: '12' },
+    { kind: 'led', label: 'LIMIT 6 dB', at: [R - 4, 158], colour: 'green', meter: 'led6' },
+    { kind: 'text', at: [R + 4, 158], s: '6' },
+    { kind: 'text', at: [R, 152.5], s: 'LIMIT', size: 2.3 },
     ...makeup(MAKEUP_AT),
-    ...knob({ kind: 'knob', key: 'lim_thld_db', label: 'LIMIT THLD', at: [L, ROW1], d: 11, cap: 'yellow', min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [8, '8'], [12, '12'], [20, '+20']] }, 'LIMIT THLD'),
-    ...knob({ kind: 'knob', key: 'lim_rls_s', label: 'RLS', at: [R, ROW1], d: 11, cap: 'yellow', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...knob({ kind: 'knob', key: 'lim_thld_db', label: 'LIMIT THLD', at: THLD_AT, d: 11, cap: 'yellow', min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '+20']] }, 'LIMIT THLD'),
+    ...knob({ kind: 'knob', key: 'lim_rls_s', label: 'RLS', at: RLS_AT, d: 11, cap: 'yellow', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('LIM', 'lim_led'),
   ],
 };
@@ -62,11 +66,11 @@ const M466D_PANEL: Panel = {
     vu,
     ...sens(SENS_AT),
     ...makeup(MAKEUP_AT),
-    ...knob({ kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [L, ROW1], d: 11, cap: 'red', min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1k'], [8000, '8k']] }, 'DS-NG'),
-    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: [R, ROW1], d: 11, cap: 'red', min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-10, '10'], [0, '0']] }, 'THLD'),
-    ...knob({ kind: 'knob', key: 'slope', label: 'RANGE', at: [L, ROW2], d: 11, cap: 'red', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
-      scale: [[10, '10'], [3, '3'], [1.5, '1.5']] }, 'RANGE'),
-    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, ROW2], d: 11, cap: 'red', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...knob({ kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: DSNG_AT, d: 15, cap: 'red', min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1kHz'], [8000, '8kHz']] }, 'DS-NG'),
+    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: THLD_AT, d: 11, cap: 'red', min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-16, '16'], [-12, '12'], [-8, '8'], [-4, '4'], [0, '0']] }, 'THLD'),
+    ...knob({ kind: 'knob', key: 'slope', label: 'RANGE', at: SLOPE_AT, d: 11, cap: 'red', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+      scale: [[10, '10'], [5, '5'], [3, '3'], [2, '2'], [1.5, '1.5']] }, 'RANGE'),
+    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: RLS_AT, d: 11, cap: 'red', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('DEESS', 'comp_led'),
   ],
 };
@@ -77,14 +81,14 @@ const M466C_PANEL: Panel = {
   items: [
     vu,
     ...sens(SENS_AT),
-    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [R, 153], d: 8.6, colour: 'white' },
-    { kind: 'text', at: [R - 7.5, 146], s: 'GR', size: 2.2 },
-    { kind: 'text', at: [R + 7.5, 146], s: 'VU', size: 2.2 },
+    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: at(10.87, 99.51), d: 9.2, colour: 'white' },
+    { kind: 'text', at: at(4.2, 92.3), s: 'GR', size: 2.2 },
+    { kind: 'text', at: at(17.6, 92.3), s: 'VU', size: 2.2 },
     ...makeup(MAKEUP_AT),
-    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [L, ROW1], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-12, '12'], [-4, '4'], [0, '0']] }, 'COMP THLD'),
-    ...knob({ kind: 'knob', key: 'slope', label: 'SLOPE', at: [L, ROW2], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: THLD_AT, d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-16, '16'], [-12, '12'], [-8, '8'], [-4, '4'], [0, '0']] }, 'COMP THLD'),
+    ...knob({ kind: 'knob', key: 'slope', label: 'SLOPE', at: SLOPE_AT, d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
       scale: [[10, '10'], [5, '5'], [3, '3'], [2, '2'], [1.5, '1.5']] }, 'SLOPE'),
-    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, ROW2], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: RLS_AT, d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('COMP', 'comp_led'),
   ],
 };
