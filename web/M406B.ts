@@ -36,8 +36,7 @@ const M406B_PANEL: Panel = {
     sw('threshold', 'THRESHOLD dBm', THRESHOLD, SAY_THLD.map((s) => `${s} dBm`), [20.35, 146], 15),
     { kind: 'text', at: [20.35, 126], s: 'COMPRESSION', size: 2.6 },
     sw('slope', 'COMPRESSION', SLOPE, SAY_SLOPE, [20.35, 108], 15, { wing: true }),
-    { kind: 'push', key: 'meter_vu', label: 'VU / GR (the external meter)', at: [20.35, 108], d: 7, colour: 'white' },
-    { kind: 'text', at: [20.35, 95], s: 'VU/GR', size: 2 },
+    // its VU / GR key is on the M406M, the meter it switches (user, 2026-12-09: "the vu / gr button here needs to move to the M406M")
     { kind: 'text', at: [20.35, +(REC[1] + REC_R + 4).toFixed(2)], s: 'RECOVERY', size: 2.6 },
     sw('recovery', 'RECOVERY', RECOVERY, SAY_REC, REC, REC_D, { wing: true, arc: [-66, 66], scaleR: REC_R }),
     sw('de_ess', 'DE-ESS dB', DE_ESS, DE_ESS.map((s) => `${s} dB`), REC, +(0.523 * REC_D).toFixed(2), { onRing: true, arc: [114, 246], scaleR: REC_R }),
@@ -54,7 +53,6 @@ export const M406B: InsertFace = {
     { title: 'THRESHOLD', ctls: [{ kind: 'steps', key: 'threshold', label: 'dBm', legends: SAY_THLD }] },
     { title: 'COMPRESSION', ctls: [
       { kind: 'steps', key: 'slope', label: 'ratio', legends: SAY_SLOPE },
-      { kind: 'key', key: 'meter_vu', label: 'VU', title: 'VU / GR' },
     ] },
     { title: 'RECOVERY', ctls: [
       { kind: 'steps', key: 'recovery', label: 's', legends: SAY_REC },

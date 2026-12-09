@@ -18,6 +18,10 @@ const M406M_PANEL: Panel = {
     // the small square VU, 1.25" of the module's 1.6" (user, 2026-12-07: "a different VU meter … Small square", "it should
     // be 1.25" wide if the module is 1.6"): of the module, whose panel is 0.897 of it (inside its trims): 48.3 of 55.49
     { kind: 'vu', at: [27.75, 160], w: SQ, h: SQ, meter: 'vu', square: true },
+    // the VU / GR key, moved here from the M406B (user, 2026-12-09): the M466's white key, GR left and VU right below it
+    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [27.75, 100], d: 9.2, colour: 'white' },
+    { kind: 'text', at: [20.5, 92.8], s: 'GR', size: 2.2 },
+    { kind: 'text', at: [35, 92.8], s: 'VU', size: 2.2 },
     { kind: 'led', label: 'COMP (1 dB or more)', at: [27.75, 40], colour: 'red', meter: 'comp' },
     { kind: 'text', at: [27.75, 33], s: 'COMP', size: 2.2 },
   ],
@@ -25,10 +29,10 @@ const M406M_PANEL: Panel = {
 
 /** the M406M beside M406B `of` (M406B → M406M, M406B.2 → M406M.2) */
 export const m406m = (of: string): InsertFace => ({
-  id: of.replace('M406B', 'M406M'), label: 'GR / VU', groups: [], panel: M406M_PANEL, follows: of,
-  meters: (live) => {
+  id: of.replace('M406B', 'M406M'), label: 'GR / VU', groups: [], panel: M406M_PANEL, follows: of, local: { meter_vu: false },
+  meters: (live, local) => {
     const gr = (live?.meters.gr_db as number) || 0;
     const out = (live?.meters.out_dbfs as number) ?? -120;
-    return { vu: live?.settings.meter_vu ? out + 20 : -gr, comp: !!live?.meters.lamp && gr >= 1 };
+    return { vu: local.meter_vu ? out + 20 : -gr, comp: !!live?.meters.lamp && gr >= 1 };
   },
 });
