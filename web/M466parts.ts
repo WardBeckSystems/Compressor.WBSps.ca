@@ -32,20 +32,25 @@ const makeup = (at: [number, number]): PanelItem[] =>
 const sens = (at: [number, number]): PanelItem[] =>
   knob({ kind: 'knob', key: 'sens_db', label: 'SENS', at, d: 11, cap: 'white', min: -8, max: 10, step: 0.5, unit: 'dB', scale: [[-8, '-8'], [0, '0'], [10, '+10']] }, 'SENS');
 
-/** M466L: the limiter, its VU on the output, MAKEUP after it */
+/** what every one has to the right of its VU, in the same places: SENS on top, its own key or lamps, MAKEUP */
+const SENS_AT: [number, number] = [R, 182], MAKEUP_AT: [number, number] = [R, 126];
+/** the knobs below the VU: two rows of two, side by side */
+const ROW1 = 92, ROW2 = 58;
+
+/** M466L: the limiter, its VU on the output, LIMIT 12 / 6 lamps */
 const M466L_PANEL: Panel = {
   w: W, ...P,
   items: [
     vu,
-    { kind: 'led', label: 'LIMIT 12 dB', at: [R - 4, 188], colour: 'amber', meter: 'led12' },
-    { kind: 'text', at: [R + 4, 188], s: '12' },
-    { kind: 'led', label: 'LIMIT 6 dB', at: [R - 4, 180], colour: 'green', meter: 'led6' },
-    { kind: 'text', at: [R + 4, 180], s: '6' },
-    { kind: 'text', at: [R, 173], s: 'LIMIT', size: 2.3 },
-    ...sens([R, 156]),
-    ...makeup([R, 128]),
-    ...knob({ kind: 'knob', key: 'lim_thld_db', label: 'LIMIT THLD', at: [L, 92], d: 11, cap: 'yellow', min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [8, '8'], [12, '12'], [20, '+20']] }, 'LIMIT THLD'),
-    ...knob({ kind: 'knob', key: 'lim_rls_s', label: 'RLS', at: [R, 92], d: 11, cap: 'yellow', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...sens(SENS_AT),
+    { kind: 'led', label: 'LIMIT 12 dB', at: [R - 4, 157], colour: 'amber', meter: 'led12' },
+    { kind: 'text', at: [R + 4, 157], s: '12' },
+    { kind: 'led', label: 'LIMIT 6 dB', at: [R - 4, 149], colour: 'green', meter: 'led6' },
+    { kind: 'text', at: [R + 4, 149], s: '6' },
+    { kind: 'text', at: [R, 142.5], s: 'LIMIT', size: 2.3 },
+    ...makeup(MAKEUP_AT),
+    ...knob({ kind: 'knob', key: 'lim_thld_db', label: 'LIMIT THLD', at: [L, ROW1], d: 11, cap: 'yellow', min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [8, '8'], [12, '12'], [20, '+20']] }, 'LIMIT THLD'),
+    ...knob({ kind: 'knob', key: 'lim_rls_s', label: 'RLS', at: [R, ROW1], d: 11, cap: 'yellow', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('LIM', 'lim_led'),
   ],
 };
@@ -55,29 +60,31 @@ const M466D_PANEL: Panel = {
   w: W, ...P,
   items: [
     vu,
-    ...knob({ kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [R, 166], d: 14, cap: 'red', min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1k'], [8000, '8k']] }, 'DS-NG'),
-    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: [L, 92], d: 11, cap: 'red', min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-10, '10'], [0, '0']] }, 'THLD'),
-    ...knob({ kind: 'knob', key: 'slope', label: 'RANGE', at: [R, 92], d: 11, cap: 'red', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+    ...sens(SENS_AT),
+    ...makeup(MAKEUP_AT),
+    ...knob({ kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [L, ROW1], d: 11, cap: 'red', min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1k'], [8000, '8k']] }, 'DS-NG'),
+    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: [R, ROW1], d: 11, cap: 'red', min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-10, '10'], [0, '0']] }, 'THLD'),
+    ...knob({ kind: 'knob', key: 'slope', label: 'RANGE', at: [L, ROW2], d: 11, cap: 'red', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
       scale: [[10, '10'], [3, '3'], [1.5, '1.5']] }, 'RANGE'),
-    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [C, 60], d: 11, cap: 'red', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, ROW2], d: 11, cap: 'red', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('DEESS', 'comp_led'),
   ],
 };
 
-/** M466C: the compressor; its VU with the GR / VU key (out: gain reduction, in: the output) */
+/** M466C: the compressor; its VU with the GR / VU key (out: gain reduction, in: the output); SLOPE and RLS side by side */
 const M466C_PANEL: Panel = {
   w: W, ...P,
   items: [
     vu,
-    ...sens([R, 182]),
-    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [R, 152], d: 8.6, colour: 'white' },
-    { kind: 'text', at: [R - 7.5, 145], s: 'GR', size: 2.2 },
-    { kind: 'text', at: [R + 7.5, 145], s: 'VU', size: 2.2 },
-    ...makeup([R, 126]),
-    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [L, 92], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-12, '12'], [-4, '4'], [0, '0']] }, 'COMP THLD'),
-    ...knob({ kind: 'knob', key: 'slope', label: 'SLOPE', at: [R, 92], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+    ...sens(SENS_AT),
+    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [R, 153], d: 8.6, colour: 'white' },
+    { kind: 'text', at: [R - 7.5, 146], s: 'GR', size: 2.2 },
+    { kind: 'text', at: [R + 7.5, 146], s: 'VU', size: 2.2 },
+    ...makeup(MAKEUP_AT),
+    ...knob({ kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [L, ROW1], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-12, '12'], [-4, '4'], [0, '0']] }, 'COMP THLD'),
+    ...knob({ kind: 'knob', key: 'slope', label: 'SLOPE', at: [L, ROW2], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
       scale: [[10, '10'], [5, '5'], [3, '3'], [2, '2'], [1.5, '1.5']] }, 'SLOPE'),
-    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [C, 60], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    ...knob({ kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, ROW2], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
     ...foot('COMP', 'comp_led'),
   ],
 };
