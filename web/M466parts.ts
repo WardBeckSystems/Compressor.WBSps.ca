@@ -41,18 +41,19 @@ const M466L_PANEL: Panel = {
   ],
 };
 
-/** M466D: the de-esser, the compressor's detector through the DS-NG band */
+/** M466D: the de-esser, the compressor's detector through the DS-NG band; its knobs red (user, 2026-12-09: "the D esser
+ *  should have red knobs") */
 const M466D_PANEL: Panel = {
   w: W, top: 199, bottom: 20,
   items: [
-    { kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [C, 172], d: 15, min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1kHz'], [8000, '8kHz']] },
+    { kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [C, 172], d: 15, cap: 'red', min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1kHz'], [8000, '8kHz']] },
     { kind: 'text', at: [C, 159], s: 'DS-NG' },
-    { kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: [L, 132], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-10, '10'], [0, '0']] },
+    { kind: 'knob', key: 'comp_thld_db', label: 'THLD', at: [L, 132], d: 11, cap: 'red', min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-10, '10'], [0, '0']] },
     { kind: 'text', at: [L, 121.4], s: 'THLD' },
-    { kind: 'knob', key: 'slope', label: 'RANGE', at: [R, 132], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+    { kind: 'knob', key: 'slope', label: 'RANGE', at: [R, 132], d: 11, cap: 'red', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
       scale: [[10, '10'], [3, '3'], [1.5, '1.5']] },
     { kind: 'text', at: [R, 121.4], s: 'RANGE' },
-    { kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [C, 98], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
+    { kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [C, 98], d: 11, cap: 'red', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
     { kind: 'text', at: [C, 87.4], s: 'RLS' },
     { kind: 'led', label: 'DS (taking the esses off)', at: [C, 66], colour: 'red', meter: 'comp_led', when: ['insert'] },
     { kind: 'text', at: [C, 59.5], s: 'DS', size: 2.3 },
@@ -60,23 +61,29 @@ const M466D_PANEL: Panel = {
   ],
 };
 
-/** M466C: the compressor */
+/** M466C: the compressor, and a VU with its GR / VU key (user, 2026-12-09: "each the m466C need a meter as well the
+ *  meter needs a switch for gain reductions and VU"): out, gain reduction; in, the output */
 const M466C_PANEL: Panel = {
   w: W, top: 199, bottom: 20,
   items: [
+    { kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [L, 184], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-12, '12'], [-4, '4'], [0, '0']] },
+    { kind: 'text', at: [L, 173.4], s: 'COMP THLD', size: 2.3 },
     { kind: 'knob', key: 'sens_db', label: 'SENS', at: [R, 184], d: 11, cap: 'white', min: -8, max: 10, step: 0.5, unit: 'dB', scale: [[-8, '-8'], [0, '0'], [10, '+10']] },
-    { kind: 'text', at: [R, 173.6], s: 'SENS' },
-    { kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [L, 150], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [-12, '12'], [-4, '4'], [0, '0']] },
-    { kind: 'text', at: [L, 139.4], s: 'COMP THLD', size: 2.3 },
-    { kind: 'knob', key: 'slope', label: 'SLOPE', at: [R, 150], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
+    { kind: 'text', at: [R, 173.4], s: 'SENS' },
+    { kind: 'knob', key: 'slope', label: 'SLOPE', at: [L, 158], d: 11, cap: 'green', min: 1.5, max: 10, log: true, reverse: true, step: 0.1, fmt: (v) => `${v.toFixed(1)}:1`,
       scale: [[10, '10'], [5, '5'], [3, '3'], [2, '2'], [1.5, '1.5']] },
-    { kind: 'text', at: [R, 139.4], s: 'SLOPE' },
-    { kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, 114], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
-    { kind: 'text', at: [R, 103.4], s: 'RLS' },
-    { kind: 'led', label: 'COMP', at: [L, 114], colour: 'red', meter: 'comp_led', when: ['insert'] },
-    { kind: 'text', at: [L, 107.5], s: 'COMP', size: 2.3 },
-    ...makeup([C, 76]),
-    ...ins(36),
+    { kind: 'text', at: [L, 147.4], s: 'SLOPE' },
+    { kind: 'knob', key: 'comp_rls_s', label: 'RLS', at: [R, 158], d: 11, cap: 'green', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
+    { kind: 'text', at: [R, 147.4], s: 'RLS' },
+    { kind: 'led', label: 'COMP', at: [C - 5, 142], colour: 'red', meter: 'comp_led', when: ['insert'] },
+    { kind: 'text', at: [C + 5, 142], s: 'COMP', size: 2.1 },
+    { kind: 'vu', at: [C, 96], w: 22, h: 80, meter: 'vu' },
+    // the meter's key: out GR, in VU (as the M466's GR / VU)
+    { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [L, 50], d: 9.2, colour: 'white' },
+    { kind: 'text', at: [L - 6.5, 43], s: 'GR', size: 2.2 },
+    { kind: 'text', at: [L + 6.5, 43], s: 'VU', size: 2.2 },
+    ...makeup([R, 50]),
+    ...ins(31),
   ],
 };
 
