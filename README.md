@@ -29,4 +29,6 @@ it again, CLOSE or Escape: back to the rack.
 One file per module describes its face (`InsertFace`): `web/M466.ts`, `web/M467.ts`; the panel parts they share in `web/kit.ts`, the five pairs in `web/index.ts`; the XTM's `src/modules/insert-rack.ts` draws and drives them,
 `src/modules/deep-panel.ts` the deep settings.
 
+Test procedure and link check: [TEST.md](TEST.md).
+
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
