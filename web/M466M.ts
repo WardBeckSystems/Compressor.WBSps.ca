@@ -1,4 +1,4 @@
-/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
  * The COMPRESSOR rack's M466M Meter (the M466's meter module, 1976|9): the M467's face stripped of the gate (user,
  * 2026-12-06: "an M467 be stripped of all the gate stuff and be duplicated as the M466 Meter and bus selector"), its
