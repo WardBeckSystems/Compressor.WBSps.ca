@@ -43,7 +43,7 @@ export const COMPRESSOR_FACES: InsertFace[] = [...rack1, ...m406(1), ...rack2, .
 export class CompressorView {
   constructor(private el: HTMLElement) {}
   build(): this {
-    new InsertRack(this.el, COMPRESSOR_FACES).build();
+    new InsertRack(this.el, COMPRESSOR_FACES, 'DYN').build();
     return this;
   }
 }
