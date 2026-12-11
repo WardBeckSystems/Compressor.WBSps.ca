@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "compressor", "minModules": 10, "models": ["M466", "M466M", "M406B", "M406M", "M467"]}
+    {"view": "compressor", "minModules": 10, "models": ["M466", "M466M", "M406B", "M406M", "M467"], "spillOk": [".ir-tape-4"]}
   ],
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}

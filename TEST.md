@@ -13,7 +13,7 @@ node tools/module-test.mjs Compressor.WBSps.ca
 It runs what [test/module-test.json](test/module-test.json) lists:
 
 - links: every link in this repo's Markdown and HTML resolves, files tracked by git, `#anchors` on their headings
-- browser: the XTM built and opened headless, PROCESSING → COMPRESSOR pressed: at least 10 modules; M466, M466M, M406B, M406M, M467 shown; no part spilling out of a module, no script error
+- browser: the XTM built and opened headless, PROCESSING → COMPRESSOR pressed: at least 10 modules; M466, M466M, M406B, M406M, M467 shown; no part spilling out of a module (but the M466M tape, which spans the seam onto its M466), no script error
 - api (when the Tap answers on :8467, GET only): `/api/racks` answers 200 JSON with the listed keys
 
 Exit 0: every part passed or was skipped. A failure says why under the summary table; the screenshot is in the scratch folder.
