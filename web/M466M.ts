@@ -9,6 +9,10 @@
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
+import { maskingTape, tapeStore, type TapeStore } from '../../src/modules/masking-tape';
+
+/** the meters' own tapes, by module id (a sub-group's M466M writes on the sub-group's name instead) */
+const meterTapes = tapeStore('xtm.meters');
 
 const loudest = (dbs: number[] | undefined) => (dbs?.length ? Math.max(...dbs) : -120);
 
@@ -34,12 +38,17 @@ const M466M_PANEL: Panel = {
       { kind: 'text', at: [46.6, 179 - i * 10.4], s, size: 2 },
     ]),
     { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [17.2, 100], colour: 'red', meter: 'gr' },
+    // a piece of masking tape four rows tall (user, 2026-12-10: "The M466M needs a piece of masking tape that is 4 rows tall")
+    { kind: 'html', key: 'tape', at: [27.75, 56], w: 46 },
   ],
 };
 
-/** the M466M beside M466 `of` (its id: M466 → M466M, M466.2 → M466M.2) */
-export const m466m = (of: string): InsertFace => ({
+/** the M466M beside M466 `of` (its id: M466 → M466M, M466.2 → M466M.2); `tape` the name it carries: its store, id
+ *  and the words shown unwritten (default: its own, blank) */
+export const m466m = (of: string, tape?: { store: TapeStore; id: string; fallback: () => string }): InsertFace => ({
   id: of.replace('M466', 'M466M'), label: 'Meter', groups: [], panel: M466M_PANEL, follows: of, local: { bus: 0 },
+  tapes: tape?.store ?? meterTapes, tapeMax: 48,
+  html: () => ({ tape: maskingTape(tape?.store ?? meterTapes, tape?.id ?? of.replace('M466', 'M466M'), tape?.fallback() ?? '', { cls: 'ir-tape ir-tape-4' }) }),
   meters: (live, local) => {
     const s = live?.settings ?? {};
     const gr = ((live?.meters.comp_gr_db as number) || 0) + ((live?.meters.lim_gr_db as number) || 0);
