@@ -7,6 +7,10 @@
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
+import { maskingTape, tapeStore } from '../../src/modules/masking-tape';
+
+/** the meters' tapes, by module id (the same store as the M466M's) */
+const meterTapes = tapeStore('xtm.meters');
 
 /** the square VU's width on the panel: 1.25 / 1.6 of the module, the panel 0.897 of the module */
 const SQ = (55.49 * 1.25) / (1.6 * 0.897);
@@ -22,14 +26,18 @@ const M406M_PANEL: Panel = {
     { kind: 'push', key: 'meter_vu', label: 'GR / VU (out: gain reduction, in: the output)', at: [27.75, 100], d: 9.2, colour: 'white' },
     { kind: 'text', at: [20.5, 92.8], s: 'GR', size: 2.2 },
     { kind: 'text', at: [35, 92.8], s: 'VU', size: 2.2 },
-    { kind: 'led', label: 'COMP (1 dB or more)', at: [27.75, 40], colour: 'red', meter: 'comp' },
-    { kind: 'text', at: [27.75, 33], s: 'COMP', size: 2.2 },
+    { kind: 'led', label: 'COMP (1 dB or more)', at: [27.75, 66], colour: 'red', meter: 'comp' },
+    { kind: 'text', at: [27.75, 59], s: 'COMP', size: 2.2 },
+    // masking tape four rows tall, as the M466M's (user, 2026-12-12: "this needs masking tape as well"), by the bottom screw
+    { kind: 'html', key: 'tape', at: [27.75, 29], w: 46 },
   ],
 };
 
 /** the M406M beside M406B `of` (M406B → M406M, M406B.2 → M406M.2) */
 export const m406m = (of: string): InsertFace => ({
   id: of.replace('M406B', 'M406M'), label: 'GR / VU', groups: [], panel: M406M_PANEL, follows: of, local: { meter_vu: false },
+  tapes: meterTapes, tapeMax: 48,
+  html: () => ({ tape: maskingTape(meterTapes, of.replace('M406B', 'M406M'), '', { cls: 'ir-tape ir-tape-4' }) }),
   meters: (live, local) => {
     const gr = (live?.meters.gr_db as number) || 0;
     const out = (live?.meters.out_dbfs as number) ?? -120;
