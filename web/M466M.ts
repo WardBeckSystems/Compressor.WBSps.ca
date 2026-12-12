@@ -38,8 +38,9 @@ const M466M_PANEL: Panel = {
       { kind: 'text', at: [46.6, 179 - i * 10.4], s, size: 2 },
     ]),
     { kind: 'led', label: 'GR (reducing 1 dB or more)', at: [17.2, 100], colour: 'red', meter: 'gr' },
-    // a piece of masking tape four rows tall (user, 2026-12-10: "The M466M needs a piece of masking tape that is 4 rows tall")
-    { kind: 'html', key: 'tape', at: [27.75, 56], w: 46 },
+    // a piece of masking tape four rows tall (user, 2026-12-10: "The M466M needs a piece of masking tape that is 4 rows tall"),
+    // below the M466's RLS beside it, down by the bottom screw (user, 2026-12-11: "should be below the RLS … closer to the screw")
+    { kind: 'html', key: 'tape', at: [27.75, 29], w: 46 },
   ],
 };
 
