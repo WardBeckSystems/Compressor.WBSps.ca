@@ -60,10 +60,10 @@ const M466M_PANEL: Panel = {
  *
  * Why: index.ts puts one next to each M466 in rack 1. Other racks (Faders, COMS) use it for their sub-groups.
  */
-export const m466m = (of: string, tape?: { store: TapeStore; id: string; fallback: () => string }): InsertFace => ({
+export const m466m = (of: string, tape?: { store: TapeStore; id: string; fallback: () => string; col?: () => string | undefined }): InsertFace => ({
   id: of.replace('M466', 'M466M'), label: 'Meter', groups: [], panel: M466M_PANEL, follows: of, local: { bus: 0 },
   tapes: tape?.store ?? meterTapes, tapeMax: 48,
-  html: () => ({ tape: maskingTape(tape?.store ?? meterTapes, tape?.id ?? of.replace('M466', 'M466M'), tape?.fallback() ?? '', { cls: 'ir-tape ir-tape-4' }) }),
+  html: () => ({ tape: maskingTape(tape?.store ?? meterTapes, tape?.id ?? of.replace('M466', 'M466M'), tape?.fallback() ?? '', { cls: 'ir-tape ir-tape-4', col: tape?.col?.() }) }),
   meters: (live, local) => {
     const s = live?.settings ?? {};
     const gr = ((live?.meters.comp_gr_db as number) || 0) + ((live?.meters.lim_gr_db as number) || 0);
