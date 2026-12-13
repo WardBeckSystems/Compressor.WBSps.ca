@@ -63,4 +63,8 @@ const M466_PANEL: Panel = {
 };
 
 /** The M466 face. Why: index.ts puts four in rack 1 and four in rack 2; other racks get it through the shell. */
-export const M466: InsertFace = { id: 'M466', label: 'Comp / Limiter', groups: [], panel: M466_PANEL };
+/**
+ * The M466 takes a KEY (XTM.WBSps.ca#133): a second receiver above the module, the flow its detector hears (default:
+ * itself). Why: a music bed compressed by the presenter's voice, a compressor keyed from a clean feed.
+ */
+export const M466: InsertFace = { id: 'M466', label: 'Comp / Limiter', groups: [], panel: M466_PANEL, keyed: true };

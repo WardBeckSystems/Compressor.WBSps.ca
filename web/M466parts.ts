@@ -110,6 +110,7 @@ const M466C_PANEL: Panel = {
 };
 
 /** The M466L, M466D and M466C faces. Why: index.ts fills rack 3 with them. */
-export const M466L: InsertFace = { id: 'M466L', label: 'LIMITER', groups: [], panel: M466L_PANEL };
+/** The limiter and the compressor take the M466's KEY (XTM#133); the de-esser hears its own sibilance only. */
+export const M466L: InsertFace = { id: 'M466L', label: 'LIMITER', groups: [], panel: M466L_PANEL, keyed: true };
 export const M466D: InsertFace = { id: 'M466D', label: 'DE-ESSER', groups: [], panel: M466D_PANEL };
-export const M466C: InsertFace = { id: 'M466C', label: 'COMP', groups: [], panel: M466C_PANEL };
+export const M466C: InsertFace = { id: 'M466C', label: 'COMP', groups: [], panel: M466C_PANEL, keyed: true };
