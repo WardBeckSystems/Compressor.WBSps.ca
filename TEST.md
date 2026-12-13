@@ -1,34 +1,46 @@
 # Test: COMPRESSOR rack
 
-The M466 Compressor - Limiter and M467 Noise Gate (with the M406B and their meters) as inserts on router inputs.
+The M466 Compressor - Limiter, the M467 Noise Gate, the M406B, their meters (M466M, M406M) and the M466C / M466L /
+M466D as inserts on the inputs of the router.
 
-## Automated
+## Automated test
 
-From the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
+Run this command in the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a
+submodule):
 
 ```sh
 node tools/module-test.mjs Compressor.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists:
+The command uses [test/module-test.json](test/module-test.json). It checks these items:
 
-- links: every link in this repo's Markdown and HTML resolves, files tracked by git, `#anchors` on their headings
-- browser: the XTM built and opened headless, PROCESSING → COMPRESSOR pressed: at least 10 modules; M466, M466M, M406B, M406M, M467 shown; no part spilling out of a module (but the M466M tape, which spans the seam onto its M466), no script error
-- api (when the Tap answers on :8467, GET only): `/api/racks` answers 200 JSON with the listed keys
+| Check | What it checks |
+|---|---|
+| Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
+| The XTM, headless, on PROCESSING → COMPRESSOR | Min. 10 modules. The M466, M466M, M406B, M406M and M467 show. No part is outside its module, but the M466M tape can go across the seam onto its M466. No script error. |
+| `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
-Exit 0: every part passed or was skipped. A failure says why under the summary table; the screenshot is in the scratch folder.
+Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
+the scratch folder.
 
-## By hand
+## Test by hand
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open PROCESSING → COMPRESSOR. Pick a router input on the M466's RECEIVER: the IN bars move; it transmits `<source>.Compressed`.
-2. Lower LIMIT THLD and press LIM: the LIMIT 12 / 6 lamps light on loud peaks. GR / VU switches the meter.
-3. Press COMP, lower COMP THLD and change SLOPE: the gain reduction grows on the meter.
-4. On the M467 raise THLD: the GATE lamp goes out in the quiet parts and the ATTEN closes the gate. Pick a KEY flow: the gate opens on it.
-5. Hold a model number 0.6 s: the deep settings (IN VU, PREAMP, the 1 kHz transfer, SETTINGS, OUT VU). Hold again or Escape: back.
+1. Open PROCESSING → COMPRESSOR. On the RECEIVER of an M466, pick an input of the router. Make sure that the IN bars
+   move, and that the module transmits `<source>.Compressed`.
+2. Lower LIMIT THLD and push LIM. Make sure that the LIMIT 12 / 6 lamps come on at loud peaks. Push GR / VU and
+   make sure that the meter changes.
+3. Push COMP, lower COMP THLD and change SLOPE. Make sure that the gain reduction on the meter increases.
+4. On the M467, increase THLD. Make sure that the GATE lamp goes off in the quiet parts, and that ATTEN closes the
+   gate. Pick a KEY flow. Make sure that the gate opens on it.
+5. Hold a model number for 0.6 s. Make sure that the deep settings (IN VU, PREAMP, the 1 kHz transfer, SETTINGS,
+   OUT VU) show. Hold it again or push Escape to go back.
+
+Last test by hand: not recorded.
 
 ## Links
 
-[.github/workflows/links.yml](.github/workflows/links.yml) checks every Markdown link on each push, pull request and weekly
-(two at a time; a 429 counts as fine). Outside links from here: add `--external` to the command above.
+[.github/workflows/links.yml](.github/workflows/links.yml) checks each Markdown link on each push, each pull request
+and each week (two at a time; a 429 counts as a pass). To check outside links too, add `--external` to the command
+above.

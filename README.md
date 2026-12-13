@@ -1,34 +1,80 @@
-# Compressor.WBSps.ca
+# Compressor.WBSps.ca: the COMPRESSOR rack
 
-The COMPRESSOR rack of the Ward-Beck XTM: M466 Compressor - Limiter and M467 Noise Gate. A rack of ten: five pairs,
-each an M466 then its M467 (M466, M467, M466.2, M467.2 … M467.5).
+The COMPRESSOR rack of the Ward-Beck XTM. It holds the Ward-Beck dynamics modules as inserts on the inputs of the
+router. In the chain of an input, they come after the modules of the FILTERS rack.
 
-| Module | | Face |
+- The XTM shows it under **PROCESSING → COMPRESSOR**.
+- The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
+  (`apps/inserts/src/racks.rs`, `/api/racks`).
+
+| Module | Name | Face |
 |---|---|---|
-| **M466** | Compressor - Limiter (1976\|9) | LIMIT 12 / 6 lamps, LIMIT THLD, LIM key under its lamp, RLS, SENS, DS key, GR / VU key, DS-NG frequency, COMP THLD, SLOPE, COMP key under its lamp, RLS, INS |
-| **M467** | Noise Gate (1976\|9) | the edgewise VU, COMP TIE 2 / 1 / OFF, KEY level, GATE lamp, ATTEN (50 … 0), THLD, RLS, NG key wired to its lamp |
+| **M466** | Compressor - Limiter (1976\|9) | LIMIT 12 / 6 lamps, LIMIT THLD, LIM key below its lamp, RLS, SENS, DS key, GR / VU key, DS-NG frequency, COMP THLD, SLOPE, COMP key below its lamp, RLS, INS |
+| **M466M** | Meter (next to its M466) | Edgewise VU, six BUS keys (OUT, IN, GR, VU, GATE, KEY), GR lamp, masking tape. No DSP: it reads its M466. |
+| **M467** | Noise Gate (1976\|9) | Edgewise VU, COMP TIE 2 / 1 / OFF, KEY level, GATE lamp, ATTEN (50 … 0), THLD, RLS, NG key with a wire to its lamp |
+| **M406B** | Compressor/Limiter (1969\|2) | THRESHOLD +8 … −12 dBm, COMPRESSION 2, 3, 5, 10:1 and L, RECOVERY ¼ … 5 s with DE-ESS 0 … 8 dB on the same shaft, INSERT key and lamp |
+| **M406M** | Meter (next to its M406B) | Vertical VU, yellow CP ON lamp key (in: gain reduction, out: the output), VU CAL and GR SCALE trims, masking tape. No DSP: it reads its M406B. |
+| **M466C** | The compressor of the M466 | VU with GR / VU key, SENS, MAKEUP, COMP THLD, SLOPE, RLS, COMP key |
+| **M466L** | The limiter of the M466 | VU on the output, LIMIT 12 / 6 lamps, SENS, MAKEUP, LIMIT THLD, RLS, LIM key |
+| **M466D** | The de-esser of the M466 | VU (what it takes off), SENS, MAKEUP, DS-NG, THLD, RANGE, RLS, DEESS key |
 
-The faces are the modules' panels: every part where the module repo's `MECHANICAL/<Mxxx>.model.json` puts it, legends
-and caps from the front-panel drawing and photos, the columns either side of the module's centre line.
+## Racks
 
-Each module is an MXL receiver, its own Rust DSP (the same crate as its VST3 / CLAP plugin, MODULES.DYNAMICS.<Mxxx>
-repos) and an MXL transmitter, run by the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap)
-(`apps/inserts/src/racks.rs`, `/api/racks`). Under each module, its RECEIVER: any MXL flow, 1 … 64 channels (another
-module's output chains them); under that what it transmits, `<source>.Compressed` (M466) or `<source>.Gated` (M467),
-and a bar per channel in and out. The M467 has a second receiver, KEY: the flow that opens the gate (itself by
-default), heard through its KEY level (−20 … +20 dB). Without the TAP the modules are drawn idle, with a note that
-they need it.
+| Rack | Modules |
+|---|---|
+| 1 | Four pairs M466 + M466M, then M406B + M406M |
+| 2 | Four pairs M466 + M467 (M466.5 … M466.8), then M406B.2 + M406M.2 |
+| 3 | Four M466C, three M466L, three M466D |
 
-On a module: the keys latch (wink switches), knobs turn by drag, wheel or arrows (double-click: the default), the
-lamps and the VU follow its meters; rest the pointer on a control for its `/api/racks` call. Hold the model number
-(0.6 s): the module moves to the rack's first place and its deep settings fill the rest, as PCB-green modules: IN VU,
-PREAMP (GAIN, DRIVE, OUTPUT), the in → out transfer at 1 kHz measured from the module's DSP (WebAssembly,
-Ward-Beck-Plugin-Core `web-dsp`), SETTINGS (every control, its exact value on a red dot-matrix screen), OUT VU. Hold
-it again, CLOSE or Escape: back to the rack.
+The faces are the panels of the modules. Each part is where `MECHANICAL/<Mxxx>.model.json` of the module repo puts
+it. The legends and caps come from the front-panel drawing and the photos. The columns are on each side of the centre
+line of the module.
 
-One file per module describes its face (`InsertFace`): `web/M466.ts`, `web/M467.ts`; the panel parts they share in `web/kit.ts`, the five pairs in `web/index.ts`; the XTM's `src/modules/insert-rack.ts` draws and drives them,
-`src/modules/deep-panel.ts` the deep settings.
+## Controls
+
+| Control | What it does |
+|---|---|
+| RECEIVER | Below each module. Picks the MXL flow that the module takes (1 … 64 channels). The output of another module makes a chain. |
+| Output | The module transmits `<source>.Compressed` (M466) or `<source>.Gated` (M467). |
+| KEY (M467) | A second receiver: the flow that opens the gate (by default, the input). The KEY knob sets its level (−20 … +20 dB). |
+| Bars | One bar for each channel, in and out. |
+| Keys | Latch (wink switches). |
+| Knobs | Turn with a drag, the wheel or the arrow keys. A double-click sets the default. |
+| Lamps, VU | Follow the meters of the module. |
+| Model number | Hold it (0.6 s): the module moves to the first place of the rack. Its deep settings fill the rest: IN VU, PREAMP (GAIN, DRIVE, OUTPUT), the in → out transfer at 1 kHz (WebAssembly, Ward-Beck-Plugin-Core `web-dsp`), SETTINGS, OUT VU. Hold it again, push CLOSE or push Escape to go back. |
+
+Rest the pointer on a control to see its `/api/racks` call. Without the Tap, the modules show idle, with a note that
+they need the Tap. The meter modules (M466M, M406M) keep their keys in this browser.
+
+## API
+
+The XTM's `src/modules/insert-rack.ts` sends the calls. This repo holds only the faces.
+
+```
+GET  /api/racks    {modules, racks}
+POST /api/racks    the settings of one module (see src/audio/engine/racks.ts in the XTM)
+```
+
+## Files
+
+| File | Job |
+|---|---|
+| `web/index.ts` | The three racks (`COMPRESSOR_FACES`) and `CompressorView` |
+| `web/kit.ts` | `across`: moves the parts of a panel across |
+| `web/M466.ts` | The M466 face |
+| `web/M466M.ts` | The M466M meter face (`m466m`) |
+| `web/M467.ts` | The M467 face |
+| `web/M406B.ts` | The M406B face |
+| `web/M406M.ts` | The M406M meter face (`m406m`) |
+| `web/M466parts.ts` | The M466C, M466L and M466D faces |
+| `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
+
+The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
+settings. `web/M466parts.ts` gets `inY` from the shell (`src/modules/insert-kit.ts`). Other racks get the M466,
+M466M and M467 from the shell (`src/modules/insert-faces.ts`).
 
 Test procedure and link check: [TEST.md](TEST.md).
+
+## Licence
 
 Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
