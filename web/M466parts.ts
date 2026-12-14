@@ -57,7 +57,19 @@ const X = 5, at = (x: number, y: number): [number, number] => [+(x + X).toFixed(
 const SENS_AT = at(33.53, 181.17), MAKEUP_AT: [number, number] = [R, 140];
 const THLD_AT = at(11.64, 73.35), SLOPE_AT = at(33.77, 85.85), RLS_AT = at(34, 51.93), DSNG_AT = at(33.77, 115.04);
 
-/** The M466L panel: the limiter, its VU on the output, and the LIMIT 12 / 6 lamps. */
+/** Makes a small TRUE PEAK knob (d 9) with its label below. Why: the five TRUE PEAK controls share the free places. */
+const tpKnob = (key: string, label: string, legend: string, at: [number, number], min: number, max: number, step: number, unit: string, scale: [number, string][], log = false): PanelItem[] =>
+  knob({ kind: 'knob', key, label, at, d: 9, cap: 'white', min, max, step, unit, log, small: true, scale } as PanelItem, legend);
+
+/**
+ * The M466L panel: the limiter, its VU on the output, and the LIMIT 12 / 6 lamps.
+ *
+ * TRUE PEAK (the retired M466P Peak Limiter, consolidated into the M466L; user, 2026-12-13: "this limiter should be
+ * retired and consolidated with the M466L"): the white TP key, lit = the look-ahead limiter on the true peak instead
+ * of the M466's (Ward-Beck-Plugin-Core truepeak.rs). Its CEILING (−12 … 0 dBTP, yellow), AHEAD (0.5 … 5 ms, the
+ * latency), DRIVE (0 … +20 dB), RLS ms (10 … 1000) and the LINK key sit in the free places of the panel, white caps
+ * as the TP key. Out (the default) the M466L is as it always was.
+ */
 const M466L_PANEL: Panel = {
   w: W, ...P,
   items: [
@@ -71,6 +83,17 @@ const M466L_PANEL: Panel = {
     ...makeup(MAKEUP_AT),
     ...knob({ kind: 'knob', key: 'lim_thld_db', label: 'LIMIT THLD', at: THLD_AT, d: 11, cap: 'yellow', min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '+20']] }, 'LIMIT THLD'),
     ...knob({ kind: 'knob', key: 'lim_rls_s', label: 'RLS', at: RLS_AT, d: 11, cap: 'yellow', min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] }, 'RLS'),
+    // TRUE PEAK: the key and its lamp under MAKEUP, CEILING below them; AHEAD and LINK under the VU; DRIVE and RLS ms
+    { kind: 'push', key: 'tp', label: 'TRUE PEAK (lit: the look-ahead limiter on the true peak)', at: [R - 5, 117], d: 7, colour: 'white' },
+    { kind: 'wire', from: [R - 5, 117], to: [R + 5, 117] },
+    { kind: 'led', label: 'TRUE PEAK', at: [R + 5, 117], colour: 'green', when: ['tp', 'insert'] },
+    { kind: 'text', at: [R, 111], s: 'TRUE PEAK', size: 2 },
+    ...knob({ kind: 'knob', key: 'ceiling_dbtp', label: 'CEILING', at: [R, 97], d: 11, cap: 'yellow', min: -12, max: 0, step: 0.1, unit: 'dBTP', scale: [[-12, '-12'], [-6, '-6'], [-1, '-1'], [0, '0']] }, 'CEILING'),
+    ...tpKnob('lookahead_ms', 'LOOK-AHEAD', 'AHEAD ms', [L, 102], 0.5, 5, 0.1, 'ms', [[0.5, '.5'], [5, '5']]),
+    { kind: 'push', key: 'link', label: 'LINK (lit: the channels limited together)', at: [L - 4, 87], d: 6, colour: 'white' },
+    { kind: 'text', at: [L + 5, 87], s: 'LINK', size: 2 },
+    ...tpKnob('drive_db', 'DRIVE', 'DRIVE dB', [R, 74], 0, 20, 0.5, 'dB', [[0, '0'], [20, '20']]),
+    ...tpKnob('release_ms', 'RELEASE', 'RLS ms', [L, 47], 10, 1000, 1, 'ms', [[10, '10'], [1000, '1k']], true),
     ...foot('LIM', 'lim_led'),
   ],
 };

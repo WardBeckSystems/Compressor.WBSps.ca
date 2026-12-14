@@ -34,7 +34,11 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 3. Push COMP, lower COMP THLD and change SLOPE. Make sure that the gain reduction on the meter increases.
 4. On the M467, increase THLD. Make sure that the GATE lamp goes off in the quiet parts, and that ATTEN closes the
    gate. Pick a KEY flow. Make sure that the gate opens on it.
-5. Hold a model number for 0.6 s. Make sure that the deep settings (IN VU, PREAMP, the 1 kHz transfer, SETTINGS,
+5. On an M466L push TRUE PEAK (the lamp lights). Set CEILING −1 and play a loud programme. Make sure the output never
+   reads above −0.9 dBTP on a true peak meter, and the latency is AHEAD (1.5 ms: 72 samples at 48 kHz). The same in
+   PROCESSING → LEVEL, rack 1 (M466L.11 … .20, in TRUE PEAK from the start). DSP: `cargo test -p wbs-inserts` in
+   Ward-Beck-Plugin-Core (`m466parts::tests::true_peak_*`, `truepeak::tests`, `keyed::a_saved_m466p_loads_as_an_m466l_in_true_peak`).
+6. Hold a model number for 0.6 s. Make sure that the deep settings (IN VU, PREAMP, the 1 kHz transfer, SETTINGS,
    OUT VU) show. Hold it again or push Escape to go back.
 
 Last test by hand: not recorded.
