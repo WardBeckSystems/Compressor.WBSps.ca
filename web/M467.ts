@@ -8,6 +8,7 @@
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 import { across } from './kit';
+import { keyName } from '../../src/modules/insert-kit';
 
 /**
  * The M467 panel. The parts go from 3 to 46 mm on the 55.5 mm panel, so all move 3 mm across to the centre.
@@ -40,7 +41,9 @@ const M467_PANEL: Panel = {
     // RLS is a little higher than the hole on the drawing, off the line of the NG key (user, 2026-12-04: "the Release can move up a bit").
     { kind: 'knob', key: 'rls_s', label: 'RLS', at: [36, 52], d: 12, min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
     { kind: 'text', at: [36, 40.4], s: 'RLS' },
-    // The red NG key. Its lamp is on while the gate is in.
+    // The red NG key, NNG letter over letter beside it (user, 2026-12-13: as the M466's EQ / INS and the M466L's LIM).
+    // Its lamp is on while the gate is in.
+    keyName('NNG', [13.5, 26.9]),
     { kind: 'push', key: 'gate', label: 'NG (in / out)', at: [13.5, 26.9], d: 8.8, colour: 'red' },
     { kind: 'wire', from: [13.5, 26.9], to: [36, 26.9] },
     { kind: 'led', label: 'NG in', at: [36, 26.9], colour: 'red', when: ['gate'] },
