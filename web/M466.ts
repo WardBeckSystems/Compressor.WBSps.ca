@@ -42,7 +42,7 @@ const M466_PANEL: Panel = {
     { kind: 'push', key: 'meter_vu', label: 'GR / VU (the M466M meter)', at: [10.87, 99.51], d: 9.2, colour: 'white' },
     { kind: 'text', at: [4.2, 92.3], s: 'GR', size: 2.2 },
     { kind: 'text', at: [17.6, 92.3], s: 'VU', size: 2.2 },
-    { kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [33.77, 115.04], d: 15, min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1kHz'], [8000, '8kHz']] },
+    { kind: 'knob', key: 'ds_hz', label: 'DS-NG', at: [33.77, 115.04], d: 14, elma: true, min: 1000, max: 8000, log: true, unit: 'Hz', ticks: 13, scale: [[1000, '1kHz'], [8000, '8kHz']] },
     { kind: 'text', at: [34, 102.4], s: 'DS-NG' },
     // Compressor: COMP THLD (black), the lamp above the red COMP key, SLOPE and RLS (green), INS (white).
     { kind: 'knob', key: 'comp_thld_db', label: 'COMP THLD', at: [11.64, 73.35], d: 11, min: -20, max: 0, step: 0.5, unit: 'dB',
