@@ -1,7 +1,7 @@
-# Compressor.WBSps.ca: the COMPRESSOR rack
+# Compressor.WBSps.ca: the COMPRESSOR bucket
 
-The COMPRESSOR rack of the Ward-Beck XTM. It holds the Ward-Beck dynamics modules as inserts on the inputs of the
-router. In the chain of an input, they come after the modules of the FILTERS rack.
+The COMPRESSOR bucket of the Ward-Beck XTM. It holds the Ward-Beck dynamics modules as inserts on the inputs of the
+router. In the chain of an input, they come after the modules of the FILTERS bucket.
 
 - The XTM shows it under **PROCESSING → COMPRESSOR**.
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
@@ -15,12 +15,12 @@ router. In the chain of an input, they come after the modules of the FILTERS rac
 | **M406B** | Compressor/Limiter (1969\|2) | THRESHOLD +8 … −12 dBm, COMPRESSION 2, 3, 5, 10:1 and L, RECOVERY ¼ … 5 s with DE-ESS 0 … 8 dB on the same shaft, INSERT key and lamp |
 | **M406M** | Meter (next to its M406B) | Vertical VU, yellow CP ON lamp key (in: gain reduction, out: the output), VU CAL and GR SCALE trims, masking tape. No DSP: it reads its M406B. |
 | **M466C** | The compressor of the M466 | VU with GR / VU key, SENS, MAKEUP, COMP THLD, SLOPE, RLS, COMP key |
-| **M466L** | The limiter of the M466 | VU on the output, LIMIT 12 / 6 lamps, SENS, MAKEUP, LIMIT THLD, RLS, LIM key; TRUE PEAK key (out by default): the look-ahead limiter on the true peak, CEILING −12 … 0 dBTP, AHEAD 0.5 … 5 ms (the latency), DRIVE, RLS ms, LINK. The retired M466P Peak Limiter (2026-12-13\|59), consolidated into it; ten stand in the LEVEL rack (M466L.11 … .20, in TRUE PEAK) |
+| **M466L** | The limiter of the M466 | VU on the output, LIMIT 12 / 6 lamps, SENS, MAKEUP, LIMIT THLD, RLS, LIM key; TRUE PEAK key (out by default): the look-ahead limiter on the true peak, CEILING −12 … 0 dBTP, AHEAD 0.5 … 5 ms (the latency), DRIVE, RLS ms, LINK. The retired M466P Peak Limiter (2026-12-13\|59), consolidated into it; ten stand in the LEVEL bucket (M466L.11 … .20, in TRUE PEAK) |
 | **M466D** | The de-esser of the M466 | VU (what it takes off), SENS, MAKEUP, DS-NG, THLD, RANGE, RLS, DEESS key |
 
-## Racks
+## Buckets
 
-| Rack | Modules |
+| Bucket | Modules |
 |---|---|
 | 1 | Four pairs M466 + M466M, then M406B + M406M |
 | 2 | Four pairs M466 + M467 (M466.5 … M466.8), then M406B.2 + M406M.2 |
@@ -41,7 +41,7 @@ line of the module.
 | Keys | Latch (wink switches). |
 | Knobs | Turn with a drag, the wheel or the arrow keys. A double-click sets the default. |
 | Lamps, VU | Follow the meters of the module. |
-| Model number | Hold it (0.6 s): the module moves to the first place of the rack. Its deep settings fill the rest: IN VU, PREAMP (GAIN, DRIVE, OUTPUT), the in → out transfer at 1 kHz (WebAssembly, Ward-Beck-Plugin-Core `web-dsp`), SETTINGS, OUT VU. Hold it again, push CLOSE or push Escape to go back. |
+| Model number | Hold it (0.6 s): the module moves to the first place of the bucket. Its deep settings fill the rest: IN VU, PREAMP (GAIN, DRIVE, OUTPUT), the in → out transfer at 1 kHz (WebAssembly, Ward-Beck-Plugin-Core `web-dsp`), SETTINGS, OUT VU. Hold it again, push CLOSE or push Escape to go back. |
 
 Rest the pointer on a control to see its `/api/racks` call. Without the Tap, the modules show idle, with a note that
 they need the Tap. The meter modules (M466M, M406M) keep their keys in this browser.
