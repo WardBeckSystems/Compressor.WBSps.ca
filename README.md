@@ -11,7 +11,7 @@ router. In the chain of an input, they come after the modules of the FILTERS buc
 |---|---|---|
 | **M466** | Compressor - Limiter (1976\|9) | LIMIT 12 / 6 lamps, LIMIT THLD, LIM key below its lamp, RLS, SENS, DS key, GR / VU key, DS-NG frequency, COMP THLD, SLOPE, COMP key below its lamp, RLS, INS |
 | **M466M** | Meter (next to its M466) | Edgewise VU, six BUS keys (OUT, IN, GR, VU, GATE, KEY), GR lamp, masking tape. No DSP: it reads its M466. |
-| **M467** | Noise Gate (1976\|9) | Edgewise VU, COMP TIE 2 / 1 / OFF, KEY level, GATE lamp, ATTEN (50 … 0), THLD, RLS, NG key with a wire to its lamp |
+| **M467** | Noise Gate (1976\|9) | Edgewise VU, COMP TIE 2 / 1 / OFF, KEY level, GATE lamp, ATTEN (50 … 0), THLD, RLS, red NNG key with a wire to its lamp |
 | **M406B** | Compressor/Limiter (1969\|2) | THRESHOLD +8 … −12 dBm, COMPRESSION 2, 3, 5, 10:1 and L, RECOVERY ¼ … 5 s with DE-ESS 0 … 8 dB on the same shaft, INSERT key and lamp |
 | **M406M** | Meter (next to its M406B) | Vertical VU, yellow CP ON lamp key (in: gain reduction, out: the output), VU CAL and GR SCALE trims, masking tape. No DSP: it reads its M406B. |
 | **M466C** | The compressor of the M466 | VU with GR / VU key, SENS, MAKEUP, COMP THLD, SLOPE, RLS, COMP key |
@@ -26,6 +26,21 @@ router. In the chain of an input, they come after the modules of the FILTERS buc
 | 2 | Four pairs M466 + M467 (M466.5 … M466.8), then M406B.2 + M406M.2 |
 | 3 | Four M466C, three M466L, three M466D |
 
+## Which one to use
+
+| You want to | Use |
+|---|---|
+| Even out a voice or a mix, and stop its peaks | M466 |
+| Only one job of the M466, with MAKEUP and a VU | M466C (compressor), M466L (limiter), M466D (de-esser) |
+| Never pass a set true peak level | M466L with TRUE PEAK in. LIMIT THLD, SENS and MAKEUP then do nothing: DRIVE is the gain into it, CEILING is the top |
+| Close a microphone in the pauses | M467 |
+| Compress with switches, so that a setting is easy to repeat | M406B |
+| See what an M466 or M406B does | M466M or M406M, at its right |
+
+Make a chain: pick the output of one module at the RECEIVER of the next. The sound then goes from left to right.
+
+## The faces
+
 The faces are the panels of the modules. Each part is where `MECHANICAL/<Mxxx>.model.json` of the module repo puts
 it. The legends and caps come from the front-panel drawing and the photos. The columns are on each side of the centre
 line of the module.
@@ -35,7 +50,7 @@ line of the module.
 | Control | What it does |
 |---|---|
 | RECEIVER | Below each module. Picks the MXL flow that the module takes (1 … 64 channels). The output of another module makes a chain. |
-| Output | The module transmits `<source>.Compressed` (M466) or `<source>.Gated` (M467). |
+| Output | The module transmits a new flow: `<source>.Compressed` (M466), `<source>.Gated` (M467) or `<source>.Limited` (M466L). |
 | KEY (M467) | A second receiver: the flow that opens the gate (by default, the input). The KEY knob sets its level (−20 … +20 dB). |
 | Bars | One bar for each channel, in and out. |
 | Keys | Latch (wink switches). |
@@ -59,7 +74,7 @@ POST /api/racks    the settings of one module (see src/audio/engine/racks.ts in 
 
 | File | Job |
 |---|---|
-| `web/index.ts` | The three racks (`COMPRESSOR_FACES`) and `CompressorView` |
+| `web/index.ts` | The three buckets (`COMPRESSOR_FACES`) and `CompressorView` |
 | `web/kit.ts` | `across`: moves the parts of a panel across |
 | `web/M466.ts` | The M466 face |
 | `web/M466M.ts` | The M466M meter face (`m466m`) |
@@ -67,10 +82,11 @@ POST /api/racks    the settings of one module (see src/audio/engine/racks.ts in 
 | `web/M406B.ts` | The M406B face |
 | `web/M406M.ts` | The M406M meter face (`m406m`) |
 | `web/M466parts.ts` | The M466C, M466L and M466D faces |
+| `docs/example.rs` | The M466 in your own Rust program |
 | `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
 
 The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
-settings. `web/M466parts.ts` gets `inY` from the shell (`src/modules/insert-kit.ts`). Other racks get the M466,
+settings. `web/M466parts.ts` gets `inY` from the shell (`src/modules/insert-kit.ts`). Other buckets get the M466,
 M466M and M467 from the shell (`src/modules/insert-faces.ts`).
 
 Test procedure and link check: [TEST.md](TEST.md).

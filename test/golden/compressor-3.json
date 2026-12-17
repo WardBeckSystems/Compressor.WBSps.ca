@@ -1,0 +1,88 @@
+{
+  "view": "compressor-3",
+  "modules": [
+    {
+      "model": "M466C",
+      "keys": 3,
+      "lit": [
+        2
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466C",
+      "keys": 3,
+      "lit": [
+        2
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466C",
+      "keys": 3,
+      "lit": [
+        2
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466C",
+      "keys": 3,
+      "lit": [
+        2
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466L",
+      "keys": 4,
+      "lit": [
+        2,
+        3
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466L",
+      "keys": 4,
+      "lit": [
+        2,
+        3
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466L",
+      "keys": 4,
+      "lit": [
+        2,
+        3
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466D",
+      "keys": 2,
+      "lit": [
+        1
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466D",
+      "keys": 2,
+      "lit": [
+        1
+      ],
+      "dm": []
+    },
+    {
+      "model": "M466D",
+      "keys": 2,
+      "lit": [
+        1
+      ],
+      "dm": []
+    }
+  ]
+}

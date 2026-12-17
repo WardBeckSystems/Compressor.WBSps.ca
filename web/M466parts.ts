@@ -57,9 +57,9 @@ const X = 5, at = (x: number, y: number): [number, number] => [+(x + X).toFixed(
 const SENS_AT = at(33.53, 181.17), MAKEUP_AT: [number, number] = [R, 140];
 const THLD_AT = at(11.64, 73.35), SLOPE_AT = at(33.77, 85.85), RLS_AT = at(34, 51.93), DSNG_AT = at(33.77, 115.04);
 
-/** Makes a small TRUE PEAK knob (d 9) with its label below. Why: the five TRUE PEAK controls share the free places. */
+/** Makes a small TRUE PEAK knob (d 9) with its label below, 1.5 mm lower than `knob` puts it, so that it is clear of the scale figures. Why: the five TRUE PEAK controls share the free places. */
 const tpKnob = (key: string, label: string, legend: string, at: [number, number], min: number, max: number, step: number, unit: string, scale: [number, string][], log = false): PanelItem[] =>
-  knob({ kind: 'knob', key, label, at, d: 9, cap: 'white', min, max, step, unit, log, small: true, scale } as PanelItem, legend);
+  [{ kind: 'knob', key, label, at, d: 9, cap: 'white', min, max, step, unit, log, small: true, scale } as PanelItem, { kind: 'text', at: [at[0], +(at[1] - 10.5).toFixed(2)], s: legend, size: 2.3 }];
 
 /**
  * The M466L panel: the limiter, its VU on the output, and the LIMIT 12 / 6 lamps.
@@ -90,8 +90,8 @@ const M466L_PANEL: Panel = {
     { kind: 'text', at: [R, 111], s: 'TRUE PEAK', size: 2 },
     ...knob({ kind: 'knob', key: 'ceiling_dbtp', label: 'CEILING', at: [R, 97], d: 11, cap: 'yellow', min: -12, max: 0, step: 0.1, unit: 'dBTP', scale: [[-12, '-12'], [-6, '-6'], [-1, '-1'], [0, '0']] }, 'CEILING'),
     ...tpKnob('lookahead_ms', 'LOOK-AHEAD', 'AHEAD ms', [L, 102], 0.5, 5, 0.1, 'ms', [[0.5, '.5'], [5, '5']]),
-    { kind: 'push', key: 'link', label: 'LINK (lit: the channels limited together)', at: [L - 4, 87], d: 6, colour: 'white' },
-    { kind: 'text', at: [L + 5, 87], s: 'LINK', size: 2 },
+    { kind: 'push', key: 'link', label: 'LINK (lit: the channels limited together)', at: [L - 4, 86], d: 6, colour: 'white' },
+    { kind: 'text', at: [L + 5, 86], s: 'LINK', size: 2 },
     ...tpKnob('drive_db', 'DRIVE', 'DRIVE dB', [R, 74], 0, 20, 0.5, 'dB', [[0, '0'], [20, '20']]),
     ...tpKnob('release_ms', 'RELEASE', 'RLS ms', [L, 47], 10, 1000, 1, 'ms', [[10, '10'], [1000, '1k']], true),
     ...foot('LIM', 'lim_led'),

@@ -1,0 +1,160 @@
+{
+  "modules": [
+    {
+      "model": "M466",
+      "name": "Compressor - Limiter",
+      "does": "COMPRESSOR, LIMITER AND DE-ESSER",
+      "view": "compressor",
+      "archive": "M466",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module", "path": "SOFTWARE/plugin/src", "crate": "wbs-m466" },
+      "engine": { "plugin": "racks", "device": "M466.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET INS and COMP in.",
+        "TURN COMP THLD toward −20 for more.",
+        "TURN SLOPE to pick the ratio.",
+        "TURN LIMIT THLD toward 0 for more limiting.",
+        "WATCH the COMP lamp. It lights on compression."
+      ]
+    },
+    {
+      "model": "M466M",
+      "name": "Compressor Meter",
+      "does": "METER AND BUS KEYS FOR THE M466",
+      "view": "compressor",
+      "archive": "M466M",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Compressor.WBSps.ca", "path": "web", "crate": null },
+      "engine": { "plugin": "racks", "device": "M466.*" },
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "PICK the source on the module at left.",
+        "PUSH OUT to see the output.",
+        "PUSH IN to see the input.",
+        "PUSH GR to see the gain reduction.",
+        "WATCH the needle drop on gain reduction."
+      ]
+    },
+    {
+      "model": "M467",
+      "name": "Noise Gate",
+      "does": "CLOSES THE SOUND IN PAUSES",
+      "view": "compressor",
+      "archive": "M467",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module", "path": "SOFTWARE/plugin/src", "crate": "wbs-m467" },
+      "engine": { "plugin": "racks", "device": "M467.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET the red key in. Its lamp lights.",
+        "TURN THLD up until the pauses close.",
+        "TURN ATTEN for how much it takes.",
+        "TURN RLS for the closing time.",
+        "WATCH GATE. It lights when sound passes."
+      ]
+    },
+    {
+      "model": "M406B",
+      "name": "Compressor/Limiter",
+      "does": "COMPRESSOR AND DE-ESSER",
+      "view": "compressor",
+      "archive": "M406B",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.DYNAMICS.M406B-Compressor-Limiter", "path": "SOFTWARE/plugin/src", "crate": "wbs-m406b" },
+      "engine": { "plugin": "racks", "device": "M406B.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET the white key in.",
+        "TURN THRESHOLD toward −12 for more compression.",
+        "TURN COMPRESSION to pick the ratio.",
+        "TURN RECOVERY for the return time.",
+        "WATCH the meter on the right. It drops."
+      ]
+    },
+    {
+      "model": "M406M",
+      "name": "Compressor Meter",
+      "does": "METER FOR THE M406B",
+      "view": "compressor",
+      "archive": "M406M",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Compressor.WBSps.ca", "path": "web", "crate": null },
+      "engine": { "plugin": "racks", "device": "M406B.*" },
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "PICK the source on the module at left.",
+        "SET CP ON in for gain reduction.",
+        "SET CP ON out for the output.",
+        "TURN the top knob to set the zero.",
+        "WATCH CP ON. It lights on compression."
+      ]
+    },
+    {
+      "model": "M466C",
+      "name": "Compressor",
+      "does": "THE COMPRESSOR OF THE M466",
+      "view": "compressor",
+      "archive": null,
+      "from": "M466",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M466C.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET COMP in.",
+        "TURN COMP THLD toward −20 for more.",
+        "TURN SLOPE to pick the ratio.",
+        "TURN MAKEUP to get the level back.",
+        "WATCH the needle drop on gain reduction."
+      ]
+    },
+    {
+      "model": "M466L",
+      "name": "Limiter",
+      "does": "LIMITER, WITH TRUE PEAK",
+      "view": "compressor",
+      "archive": null,
+      "from": "M466",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M466L.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET LIM in.",
+        "SET TRUE PEAK in for a hard ceiling.",
+        "TURN CEILING for the highest output level.",
+        "TURN DRIVE for more limiting.",
+        "WATCH the LIM lamp. It lights on limiting."
+      ]
+    },
+    {
+      "model": "M466D",
+      "name": "De-esser",
+      "does": "THE DE-ESSER OF THE M466",
+      "view": "compressor",
+      "archive": null,
+      "from": "M466",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M466D.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET DEESS in.",
+        "TURN DS-NG to the harsh frequency.",
+        "TURN THLD toward −20 for more.",
+        "TURN RANGE for how hard it works.",
+        "LISTEN: the S sounds get softer."
+      ]
+    }
+  ]
+}
