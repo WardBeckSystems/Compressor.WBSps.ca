@@ -168,15 +168,15 @@ they need the Tap. The meter modules (M466M, M406M) keep their keys in this brow
 | M467 | key | any MXL flow (KEY); none: its own input | 1 … 64 | the rate of the flow |
 | M467 | out | `wbs-rack-m467`, named `<source>.Gated` | as the input | as the input |
 | M406B | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| M406B | out | `wbs-rack-m406b`, named `<source>.Equalized` | as the input | as the input |
+| M406B | out | `wbs-rack-m406b`, named `<source>.Compressed` | as the input | as the input |
 | M466C | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M466C | key | any MXL flow (KEY); none: its own input | 1 … 64 | the rate of the flow |
-| M466C | out | `wbs-rack-m466c`, named `<source>.Equalized` | as the input | as the input |
+| M466C | out | `wbs-rack-m466c`, named `<source>.Compressed` | as the input | as the input |
 | M466L | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M466L | key | any MXL flow (KEY); none: its own input | 1 … 64 | the rate of the flow |
 | M466L | out | `wbs-rack-m466l`, named `<source>.Limited` | as the input | as the input |
 | M466D | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| M466D | out | `wbs-rack-m466d`, named `<source>.Equalized` | as the input | as the input |
+| M466D | out | `wbs-rack-m466d`, named `<source>.DeEssed` | as the input | as the input |
 
 Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m466/sens_db` is `GetRacksM466SensDb` and `SetRacksM466SensDb`.
 <!-- /made:io -->
