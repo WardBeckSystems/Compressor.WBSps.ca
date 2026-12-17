@@ -35,8 +35,8 @@ const foot = (name: string, lamp: string): PanelItem[] => [
   { kind: 'push', key: 'insert', label: `${name} (in / out)`, at: [L, FOOT], d: 8.8, colour: 'red' },
   { kind: 'led', label: name, at: [R, FOOT], colour: 'red', meter: lamp, when: ['insert'] },
 ];
-/** Gives knob `k` with its label below it. Why: each knob has a label below it. */
-const knob = (k: PanelItem, label: string): PanelItem[] => { const a = (k as { at: [number, number] }).at, d = (k as { d?: number }).d ?? 11; return [k, { kind: 'text', at: [a[0], +(a[1] - d - (d > 11 ? -2.4 : 0)).toFixed(2)], s: label, size: 2.3 }]; };
+/** Gives knob `k` with its label below it, clear of the figures of its scale. Why: each knob has a label below it. */
+const knob = (k: PanelItem, label: string): PanelItem[] => { const a = (k as { at: [number, number] }).at, d = (k as { d?: number }).d ?? 11; return [k, { kind: 'text', at: [a[0], +(a[1] - d - (d > 11 ? -1.4 : 1)).toFixed(2)], s: label, size: 2.3 }]; };
 /** Makes the MAKEUP knob (0 … 20 dB). Why: the M466 has no MAKEUP; each part needs one (user, 2026-12-09: "needs makeup gain knob"). */
 const makeup = (at: [number, number]): PanelItem[] =>
   knob({ kind: 'knob', key: 'makeup_db', label: 'MAKEUP', at, d: 11, min: 0, max: 20, step: 0.5, unit: 'dB', scale: [[0, '0'], [10, '10'], [20, '+20']] }, 'MAKEUP');
@@ -57,7 +57,7 @@ const X = 5, at = (x: number, y: number): [number, number] => [+(x + X).toFixed(
 const SENS_AT = at(33.53, 181.17), MAKEUP_AT: [number, number] = [R, 140];
 const THLD_AT = at(11.64, 73.35), SLOPE_AT = at(33.77, 85.85), RLS_AT = at(34, 51.93), DSNG_AT = at(33.77, 115.04);
 
-/** Makes a small TRUE PEAK knob (d 9) with its label below, 1.5 mm lower than `knob` puts it, so that it is clear of the scale figures. Why: the five TRUE PEAK controls share the free places. */
+/** Makes a small TRUE PEAK knob (d 9) with its label below, lower than `knob` puts it for its size, so that it is clear of the scale figures. Why: the five TRUE PEAK controls share the free places. */
 const tpKnob = (key: string, label: string, legend: string, at: [number, number], min: number, max: number, step: number, unit: string, scale: [number, string][], log = false): PanelItem[] =>
   [{ kind: 'knob', key, label, at, d: 9, cap: 'white', min, max, step, unit, log, small: true, scale } as PanelItem, { kind: 'text', at: [at[0], +(at[1] - 10.5).toFixed(2)], s: legend, size: 2.3 }];
 

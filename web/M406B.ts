@@ -49,9 +49,10 @@ const M406B_PANEL: Panel = {
     sw('recovery', 'RECOVERY', RECOVERY, SAY_REC, REC, REC_D, { wing: true, arc: [-66, 66], scaleR: REC_R }),
     sw('de_ess', 'DE-ESS dB', DE_ESS, DE_ESS.map((s) => `${s} dB`), REC, +(0.523 * REC_D).toFixed(2), { onRing: true, arc: [114, 246], scaleR: REC_R }),
     { kind: 'text', at: [20.35, +(REC[1] - REC_R - 4).toFixed(2)], s: 'DE-ESS', size: 2.6 },
-    { kind: 'led', label: 'INSERT', at: [29, 34], colour: 'red', meter: 'lamp', when: ['insert'] },
-    { kind: 'wire', from: [13, 34], to: [29, 34] },
-    { kind: 'push', key: 'insert', label: 'INSERT', at: [13, 34], d: 10, colour: 'white' },
+    // The lamp left, the key right, as on the module (its photograph); above the tape of the M406M, which spans the seam.
+    { kind: 'led', label: 'INSERT', at: [10, 43], colour: 'red', meter: 'lamp', when: ['insert'] },
+    { kind: 'wire', from: [10, 43], to: [29, 43] },
+    { kind: 'push', key: 'insert', label: 'INSERT', at: [29, 43], d: 10, colour: 'white' },
   ],
 };
 

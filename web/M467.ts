@@ -30,14 +30,14 @@ const M467_PANEL: Panel = {
     // that stuff to the center line of the module"). These x values are before the 3 mm `across` below.
     // The KEY level is above ATTEN (user, 2026-12-04: "a KEY level above the Atten"): the level of the key, −20 … +20 dB.
     { kind: 'knob', key: 'key_db', label: 'KEY', at: [36, 123], d: 10, min: -20, max: 20, step: 0.5, unit: 'dB', scale: [[-20, '-20'], [0, '0'], [20, '+20']] },
-    { kind: 'text', at: [36, 112.4], s: 'KEY' },
+    { kind: 'text', at: [36, 111.2], s: 'KEY' },
     // The GATE lamp, ATTEN (50 … 0), THLD and RLS.
     { kind: 'led', label: 'GATE (open)', at: [13.5, 92], colour: 'green', meter: 'open', when: ['gate'] },
     { kind: 'text', at: [13.5, 85.6], s: 'GATE' },
     { kind: 'knob', key: 'atten_db', label: 'ATTEN', at: [36, 92], d: 12, min: 0, max: 50, step: 0.5, unit: 'dB', reverse: true, scale: [[50, '50'], [0, '0']] },
-    { kind: 'text', at: [36, 80.8], s: 'ATTEN' },
+    { kind: 'text', at: [36, 80], s: 'ATTEN' },
     { kind: 'knob', key: 'thld_db', label: 'THLD', at: [13.5, 66], d: 12, min: -50, max: 0, step: 0.5, unit: 'dB', scale: [[-50, '-50'], [0, '0']] },
-    { kind: 'text', at: [13.5, 54.8], s: 'THLD' },
+    { kind: 'text', at: [13.5, 53.2], s: 'THLD' },
     // RLS is a little higher than the hole on the drawing, off the line of the NG key (user, 2026-12-04: "the Release can move up a bit").
     { kind: 'knob', key: 'rls_s', label: 'RLS', at: [36, 52], d: 12, min: 0.1, max: 5, log: true, unit: 's', scale: [[0.1, '0.1'], [5, '5']] },
     { kind: 'text', at: [36, 40.4], s: 'RLS' },
