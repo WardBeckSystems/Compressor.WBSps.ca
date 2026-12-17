@@ -11,8 +11,8 @@
       "engine": { "plugin": "racks", "device": "M466.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "SET INS and COMP in.",
         "TURN COMP THLD toward −20 for more.",
         "TURN SLOPE to pick the ratio.",
@@ -49,9 +49,9 @@
       "engine": { "plugin": "racks", "device": "M467.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
-        "SET the red key in. Its lamp lights.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
+        "PUSH the red key until its lamp lights.",
         "TURN THLD up until the pauses close.",
         "TURN ATTEN for how much it takes.",
         "TURN RLS for the closing time.",
@@ -69,8 +69,8 @@
       "engine": { "plugin": "racks", "device": "M406B.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "SET the white key in.",
         "TURN THRESHOLD toward −12 for more compression.",
         "TURN COMPRESSION to pick the ratio.",
@@ -107,8 +107,8 @@
       "engine": { "plugin": "racks", "device": "M466C.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "SET COMP in.",
         "TURN COMP THLD toward −20 for more.",
         "TURN SLOPE to pick the ratio.",
@@ -127,8 +127,8 @@
       "engine": { "plugin": "racks", "device": "M466L.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "SET LIM in.",
         "SET TRUE PEAK in for a hard ceiling.",
         "TURN CEILING for the highest output level.",
@@ -147,13 +147,13 @@
       "engine": { "plugin": "racks", "device": "M466D.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "SET DEESS in.",
         "TURN DS-NG to the harsh frequency.",
         "TURN THLD toward −20 for more.",
         "TURN RANGE for how hard it works.",
-        "LISTEN: the S sounds get softer."
+        "WATCH the DEESS lamp. It lights on S."
       ]
     }
   ]
