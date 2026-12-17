@@ -11,13 +11,13 @@
       "engine": { "plugin": "racks", "device": "M466.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "SET INS and COMP in.",
         "TURN COMP THLD toward −20 for more.",
         "TURN SLOPE to pick the ratio.",
-        "TURN LIMIT THLD toward 0 for more limiting.",
-        "WATCH the COMP lamp. It lights on compression."
+        "WATCH the needle of the M466M drop."
       ]
     },
     {
@@ -49,12 +49,12 @@
       "engine": { "plugin": "racks", "device": "M467.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH the red key until its lamp lights.",
         "TURN THLD up until the pauses close.",
         "TURN ATTEN for how much it takes.",
-        "TURN RLS for the closing time.",
         "WATCH GATE. It lights when sound passes."
       ]
     },
@@ -69,12 +69,12 @@
       "engine": { "plugin": "racks", "device": "M406B.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "SET the white key in.",
         "TURN THRESHOLD toward −12 for more compression.",
         "TURN COMPRESSION to pick the ratio.",
-        "TURN RECOVERY for the return time.",
         "WATCH the meter on the right. It drops."
       ]
     },
@@ -107,12 +107,12 @@
       "engine": { "plugin": "racks", "device": "M466C.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "SET COMP in.",
         "TURN COMP THLD toward −20 for more.",
         "TURN SLOPE to pick the ratio.",
-        "TURN MAKEUP to get the level back.",
         "WATCH the needle drop on gain reduction."
       ]
     },
@@ -127,10 +127,10 @@
       "engine": { "plugin": "racks", "device": "M466L.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "SET LIM in.",
-        "SET TRUE PEAK in for a hard ceiling.",
         "TURN CEILING for the highest output level.",
         "TURN DRIVE for more limiting.",
         "WATCH the LIM lamp. It lights on limiting."
@@ -147,12 +147,12 @@
       "engine": { "plugin": "racks", "device": "M466D.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "SET DEESS in.",
         "TURN DS-NG to the harsh frequency.",
         "TURN THLD toward −20 for more.",
-        "TURN RANGE for how hard it works.",
         "WATCH the DEESS lamp. It lights on S."
       ]
     }

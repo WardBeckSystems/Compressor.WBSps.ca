@@ -65,13 +65,13 @@ Open the XTM at [#compressor](https://xtm.wbsps.ca/#compressor), [#compressor-2]
 
 **M466 Compressor - Limiter**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. SET INS and COMP in.
-4. TURN COMP THLD toward −20 for more.
-5. TURN SLOPE to pick the ratio.
-6. TURN LIMIT THLD toward 0 for more limiting.
-7. WATCH the COMP lamp. It lights on compression.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET INS and COMP in.
+5. TURN COMP THLD toward −20 for more.
+6. TURN SLOPE to pick the ratio.
+7. WATCH the needle of the M466M drop.
 
 **M466M Compressor Meter**
 
@@ -83,22 +83,22 @@ Open the XTM at [#compressor](https://xtm.wbsps.ca/#compressor), [#compressor-2]
 
 **M467 Noise Gate**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH the red key until its lamp lights.
-4. TURN THLD up until the pauses close.
-5. TURN ATTEN for how much it takes.
-6. TURN RLS for the closing time.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH the red key until its lamp lights.
+5. TURN THLD up until the pauses close.
+6. TURN ATTEN for how much it takes.
 7. WATCH GATE. It lights when sound passes.
 
 **M406B Compressor/Limiter**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. SET the white key in.
-4. TURN THRESHOLD toward −12 for more compression.
-5. TURN COMPRESSION to pick the ratio.
-6. TURN RECOVERY for the return time.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET the white key in.
+5. TURN THRESHOLD toward −12 for more compression.
+6. TURN COMPRESSION to pick the ratio.
 7. WATCH the meter on the right. It drops.
 
 **M406M Compressor Meter**
@@ -111,32 +111,32 @@ Open the XTM at [#compressor](https://xtm.wbsps.ca/#compressor), [#compressor-2]
 
 **M466C Compressor**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. SET COMP in.
-4. TURN COMP THLD toward −20 for more.
-5. TURN SLOPE to pick the ratio.
-6. TURN MAKEUP to get the level back.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET COMP in.
+5. TURN COMP THLD toward −20 for more.
+6. TURN SLOPE to pick the ratio.
 7. WATCH the needle drop on gain reduction.
 
 **M466L Limiter**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. SET LIM in.
-4. SET TRUE PEAK in for a hard ceiling.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET LIM in.
 5. TURN CEILING for the highest output level.
 6. TURN DRIVE for more limiting.
 7. WATCH the LIM lamp. It lights on limiting.
 
 **M466D De-esser**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. SET DEESS in.
-4. TURN DS-NG to the harsh frequency.
-5. TURN THLD toward −20 for more.
-6. TURN RANGE for how hard it works.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET DEESS in.
+5. TURN DS-NG to the harsh frequency.
+6. TURN THLD toward −20 for more.
 7. WATCH the DEESS lamp. It lights on S.
 <!-- /made:use -->
 
