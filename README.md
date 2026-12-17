@@ -1,13 +1,13 @@
-# Compressor.WBSps.ca: the COMPRESSOR bucket
+# M466-Compressor.WBSps.ca: the COMPRESSOR bucket
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
 | **M466 Compressor - Limiter** | COMPRESSOR, LIMITER AND DE-ESSER | [#compressor](https://xtm.wbsps.ca/#compressor) | [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-m466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module/tree/main/SOFTWARE/plugin/src) |
-| **M466M Compressor Meter** | METER AND BUS KEYS FOR THE M466 | [#compressor](https://xtm.wbsps.ca/#compressor) | [M466M](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466M-Compressor-Meter-Module) | [web](https://github.com/WardBeckSystems/Compressor.WBSps.ca/tree/main/web) |
+| **M466M Compressor Meter** | METER AND BUS KEYS FOR THE M466 | [#compressor](https://xtm.wbsps.ca/#compressor) | [M466M](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466M-Compressor-Meter-Module) | [web](https://github.com/WardBeckSystems/M466-Compressor.WBSps.ca/tree/main/web) |
 | **M467 Noise Gate** | CLOSES THE SOUND IN PAUSES | [#compressor-2](https://xtm.wbsps.ca/#compressor-2) | [M467](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module) | [wbs-m467](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module/tree/main/SOFTWARE/plugin/src) |
 | **M406B Compressor/Limiter** | COMPRESSOR AND DE-ESSER | [#compressor](https://xtm.wbsps.ca/#compressor) | [M406B](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406B-Compressor-Limiter) | [wbs-m406b](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406B-Compressor-Limiter/tree/main/SOFTWARE/plugin/src) |
-| **M406M Compressor Meter** | METER FOR THE M406B | [#compressor](https://xtm.wbsps.ca/#compressor) | [M406M](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406M-Compressor) | [web](https://github.com/WardBeckSystems/Compressor.WBSps.ca/tree/main/web) |
+| **M406M Compressor Meter** | METER FOR THE M406B | [#compressor](https://xtm.wbsps.ca/#compressor) | [M406M](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406M-Compressor) | [web](https://github.com/WardBeckSystems/M466-Compressor.WBSps.ca/tree/main/web) |
 | **M466C Compressor** | THE COMPRESSOR OF THE M466 | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M466L Limiter** | LIMITER, WITH TRUE PEAK | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
 | **M466D De-esser** | THE DE-ESSER OF THE M466 | [#compressor-3](https://xtm.wbsps.ca/#compressor-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |

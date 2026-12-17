@@ -27,7 +27,7 @@
       "view": "compressor",
       "archive": "M466M",
       "from": null,
-      "core": { "repo": "WardBeckSystems/Compressor.WBSps.ca", "path": "web", "crate": null },
+      "core": { "repo": "WardBeckSystems/M466-Compressor.WBSps.ca", "path": "web", "crate": null },
       "engine": { "plugin": "racks", "device": "M466.*" },
       "io": { "in": "audio", "out": "none" },
       "guide": [
@@ -85,7 +85,7 @@
       "view": "compressor",
       "archive": "M406M",
       "from": null,
-      "core": { "repo": "WardBeckSystems/Compressor.WBSps.ca", "path": "web", "crate": null },
+      "core": { "repo": "WardBeckSystems/M466-Compressor.WBSps.ca", "path": "web", "crate": null },
       "engine": { "plugin": "racks", "device": "M406B.*" },
       "io": { "in": "audio", "out": "none" },
       "guide": [
