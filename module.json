@@ -14,9 +14,9 @@
         "PUSH the bottom screw.",
         "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "SET INS and COMP in.",
+        "SET INS in.",
+        "SET COMP in.",
         "TURN COMP THLD toward −20 for more.",
-        "TURN SLOPE to pick the ratio.",
         "WATCH the needle of the M466M drop."
       ]
     },

@@ -68,9 +68,9 @@ Open the XTM at [#compressor](https://xtm.wbsps.ca/#compressor), [#compressor-2]
 1. PUSH the bottom screw.
 2. PICK the source at RECEIVER.
 3. PUSH the screw again to close it.
-4. SET INS and COMP in.
-5. TURN COMP THLD toward −20 for more.
-6. TURN SLOPE to pick the ratio.
+4. SET INS in.
+5. SET COMP in.
+6. TURN COMP THLD toward −20 for more.
 7. WATCH the needle of the M466M drop.
 
 **M466M Compressor Meter**
